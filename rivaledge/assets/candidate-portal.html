@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Recruitment & Exam Console | RivalEdge Ventures Pvt. Ltd.</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef6ff',
+              100: '#d9ebff',
+              500: '#1d63ed',
+              600: '#0f4bd8',
+              700: '#0c3cb0',
+              800: '#0b2e84',
+              900: '#071638',
+            },
+            accent: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased font-sans min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
+
+  <!-- Modular Header / Navbar Placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Main Standalone Console -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 sm:py-12">
+    
+    <div class="text-center max-w-3xl mx-auto space-y-2 mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-500/20 text-brand-300 border border-brand-500/30 text-xs font-bold uppercase tracking-wider">
+        <i class="fa-solid fa-server"></i> Live Google Sheets Connected Pipeline
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold font-display text-white">Candidate Recruitment & Exam Console</h1>
+      <p class="text-slate-400 text-xs sm:text-sm">
+        Complete your screening fee verification, attempt the proctored CBT test, and track your placement onboarding docket.
+      </p>
+    </div>
+
+    <!-- Stepper Navigation Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+      <button onclick="switchPortalTab('pay')" id="tabBtn-pay" class="portal-tab-btn active px-4 py-2.5 rounded-2xl text-xs font-bold bg-brand-600 text-white flex items-center gap-2 transition">
+        <i class="fa-solid fa-credit-card"></i> 1. Fee & Registration
+      </button>
+      <button onclick="switchPortalTab('exam')" id="tabBtn-exam" class="portal-tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-900 text-slate-400 hover:text-white border border-slate-800 flex items-center gap-2 transition">
+        <i class="fa-solid fa-laptop-code"></i> 2. Online CBT Exam
+      </button>
+      <button onclick="switchPortalTab('training')" id="tabBtn-training" class="portal-tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-900 text-slate-400 hover:text-white border border-slate-800 flex items-center gap-2 transition">
+        <i class="fa-solid fa-graduation-cap"></i> 3. BFSI Training Tracker
+      </button>
+      <button onclick="switchPortalTab('offer')" id="tabBtn-offer" class="portal-tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold bg-slate-900 text-slate-400 hover:text-white border border-slate-800 flex items-center gap-2 transition">
+        <i class="fa-solid fa-stamp"></i> 4. Offer Letter & File Closure
+      </button>
+    </div>
+
+    <!-- Glass Card Container -->
+    <div class="glass-card border border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+      
+      <!-- TAB 1: REGISTRATION, FILES & REAL UPI QR CODE -->
+      <div id="portal-pay" class="portal-pane space-y-6">
+        <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-accent-400">Step 01: Screening & Authentication</span>
+            <h2 class="text-xl font-bold text-white">Assessment Fee Verification & Slot Booking</h2>
+          </div>
+          <span class="text-xs bg-brand-500/20 text-brand-300 border border-brand-500/30 px-3 py-1 rounded-full font-mono">
+            Live Webhook Active
+          </span>
+        </div>
+
+        <!-- Dynamic Success Banner -->
+        <div id="registrationSuccessBanner" class="hidden p-4 rounded-2xl bg-emerald-950/70 border border-emerald-500/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <span class="text-slate-300 block">Candidate Registration Verified & Saved:</span>
+              <span class="text-white font-bold text-sm">Reference ID: <strong class="text-amber-400 font-mono" id="bannerRefNumberDisplay">RV-2026-00000</strong></span>
+            </div>
+          </div>
+          <button onclick="switchPortalTab('exam')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold transition">
+            Start CBT Exam Now &rarr;
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-8 items-center text-xs">
+          <div class="md:col-span-7 space-y-4">
+            <div>
+              <label class="block font-semibold text-slate-300 mb-1">Candidate Full Name *</label>
+              <input type="text" id="regCandidateName" value="Rahul Kumar" required placeholder="Enter full name" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brand-500 text-sm">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">WhatsApp Mobile *</label>
+                <input type="tel" id="regCandidateMobile" value="9876543210" required placeholder="10-digit mobile" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brand-500 text-sm">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Email Address</label>
+                <input type="email" id="regCandidateEmail" value="rahul.patna@gmail.com" placeholder="email@domain.com" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-brand-500 text-sm">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Candidate State (For Drive Folder) *</label>
+                <select id="regCandidateState" required class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-brand-500">
+                  <option value="Bihar">Bihar</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Jharkhand">Jharkhand</option>
+                  <option value="West Bengal">West Bengal</option>
+                  <option value="Other">Other States</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Highest Qualification</label>
+                <select id="regQualification" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-brand-500">
+                  <option>B.Com / B.A / B.Sc Graduate</option>
+                  <option>MBA / PGDM Post Graduate</option>
+                  <option>B.Tech / BCA Graduate</option>
+                  <option>12th / Intermediate Pass</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Uploads -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-900/60 rounded-2xl border border-slate-800">
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Candidate Photo *</label>
+                <input type="file" id="regCandidatePhoto" accept="image/*" required class="w-full bg-slate-800 border border-slate-700 rounded-lg p-1.5 text-xs text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:bg-brand-600 file:text-white">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Resume (PDF/DOC) *</label>
+                <input type="file" id="regCandidateResume" accept=".pdf,.doc,.docx" required class="w-full bg-slate-800 border border-slate-700 rounded-lg p-1.5 text-xs text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:bg-brand-600 file:text-white">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-amber-400 mb-1">Payment Screenshot / Receipt *</label>
+                <input type="file" id="regPaymentScreenshot" accept="image/*" required class="w-full bg-slate-800 border border-slate-700 rounded-lg p-1.5 text-xs text-slate-300 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:bg-amber-500 file:text-slate-950 font-bold">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-300 mb-1">Assessment Track Fee</label>
+                <select id="regProgramSelect" onchange="updateDynamicUPI()" class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-brand-500">
+                  <option value="499">BFSI Foundation CBT Exam — ₹499</option>
+                  <option value="999">Fast-Track Bank Placement Track — ₹999</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-accent-400 mb-1">
+                  12-Digit UPI UTR Number *
+                </label>
+                <input type="text" id="regUTRInput" placeholder="e.g. 423891827361" class="w-full bg-slate-900 border-2 border-accent-500/50 rounded-xl px-3.5 py-2.5 text-white focus:outline-none focus:border-accent-400 font-mono text-sm">
+              </div>
+            </div>
+
+            <button onclick="submitCandidateFee()" id="btnSubmitFee" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-xl shadow-emerald-600/30 flex items-center justify-center gap-2 transition duration-200">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload Files & Unlock Online CBT Exam
+            </button>
+          </div>
+
+          <!-- Dynamic Real UPI QR Box -->
+          <div class="md:col-span-5 bg-slate-900/95 p-6 rounded-3xl border border-slate-800 text-center space-y-4">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-accent-400">Scan & Pay Using Any UPI App</span>
+            
+            <div class="bg-white p-3 rounded-2xl inline-block shadow-2xl border-4 border-slate-800">
+              <img id="dynamicUPIQRCode" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=rivaledgeventuresinfo@okhdfcbank%26pn=rivaledge%20ventures%26am=499%26cu=INR" alt="RivalEdge UPI Payment QR" class="w-40 h-40 object-contain mx-auto">
+            </div>
+
+            <div class="text-xs space-y-1">
+              <div class="text-slate-300 font-medium">Beneficiary: <strong class="text-white">rivaledge ventures</strong></div>
+              <div class="text-slate-400 text-[11px]">IDBI Bank 0812 &bull; <span class="font-mono text-amber-300">rivaledgeventuresinfo@okhdfcbank</span></div>
+              <div class="text-accent-400 font-bold text-base pt-1" id="qrAmountLabel">Amount: ₹499.00</div>
+              <div class="text-[10px] text-slate-500">Google Pay &bull; PhonePe &bull; Paytm &bull; BHIM &bull; Cred</div>
+            </div>
+
+            <div class="p-2.5 bg-slate-800/80 rounded-xl border border-slate-700/80 text-[11px] text-slate-400 text-left flex items-start gap-2">
+              <i class="fa-solid fa-shield-check text-emerald-400 mt-0.5"></i>
+              <span>Photo, Resume aur Payment Screenshot attach karke UTR dalein aur verify karein.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LIVE ONLINE CBT EXAM -->
+      <div id="portal-exam" class="portal-pane hidden space-y-6">
+        <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Step 02: Online Assessment Evaluation</span>
+            <h2 class="text-xl font-bold text-white">BFSI Core Competency & Aptitude Exam</h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Candidate Reference ID: <strong class="text-amber-400 font-mono text-sm bg-slate-900 px-2 py-0.5 rounded border border-slate-700" id="examCandidateRefBadge">Pending</strong>
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-indigo-950/80 border border-indigo-700/60 px-3.5 py-1.5 rounded-xl text-xs font-mono text-indigo-300 flex items-center gap-2">
+              <i class="fa-regular fa-clock"></i> Remaining: <span id="cbtTimerDisplay">00:00</span>
+            </div>
+            <span class="text-xs bg-slate-800 px-3 py-1.5 rounded-xl text-slate-300 border border-slate-700" id="totalQuestionsCountBadge">0 Questions</span>
+          </div>
+        </div>
+
+        <div id="cbtTestContainer" class="space-y-6">
+          <div id="dynamicQuestionsWrapper" class="space-y-6"></div>
+
+          <button onclick="submitCBTExam()" id="btnSubmitExam" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 font-bold text-sm text-white shadow-xl shadow-brand-600/30 flex items-center justify-center gap-2 transition">
+            <i class="fa-solid fa-paper-plane"></i> Finalize CBT Assessment & Sync Score to Google Sheet
+          </button>
+        </div>
+
+        <!-- DYNAMIC SCORE CARD RESULT BOX -->
+        <div id="cbtResultBox" class="hidden bg-emerald-950/40 border border-emerald-500/40 rounded-3xl p-6 sm:p-8 text-center space-y-4"></div>
+      </div>
+
+      <!-- TAB 3: TRAINING TRACKER -->
+      <div id="portal-training" class="portal-pane hidden space-y-6">
+        <div class="border-b border-slate-800 pb-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Step 03 & 04: Practical Readiness</span>
+            <h2 class="text-xl font-bold text-white">BFSI Finishing School & Mock Interview Prep</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Dossier ID: <strong class="text-amber-400 font-mono" id="trainingCandidateRefBadge">Pending</strong></p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-slate-400 block">Readiness Index</span>
+            <span class="text-amber-400 font-bold text-sm">88% Corporate Ready</span>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase text-brand-400 tracking-wider">Module 01 &bull; 5 Days</span>
+              <h3 class="font-bold text-sm text-white">Finacle CBS Operations & Clearing Workflows</h3>
+              <p class="text-xs text-slate-400">Account creation, NEFT/RTGS mandate, CASA sales strategy, KYC check.</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+              <i class="fa-solid fa-circle-check mr-1"></i> Completed (100%)
+            </span>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase text-brand-400 tracking-wider">Module 02 &bull; 5 Days</span>
+              <h3 class="font-bold text-sm text-white">Credit Underwriting & CIBIL Analysis</h3>
+              <p class="text-xs text-slate-400">ITR computation, Bank Statement analysis, Loan-to-Value (LTV) calculation.</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+              <i class="fa-solid fa-circle-check mr-1"></i> Completed (100%)
+            </span>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-slate-900/80 border border-amber-500/40 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase text-amber-400 tracking-wider">Module 03 &bull; 4 Days (Active)</span>
+              <h3 class="font-bold text-sm text-white">Mock Panels with Ex-Bank HR Leaders</h3>
+              <p class="text-xs text-slate-400">STAR methodology, body language drills, salary negotiation scenarios.</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30 whitespace-nowrap">
+              <i class="fa-solid fa-spinner animate-spin mr-1"></i> In Live Session
+            </span>
+          </div>
+        </div>
+
+        <div class="p-4 bg-brand-900/30 border border-brand-500/30 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-2 text-slate-300">
+            <i class="fa-solid fa-calendar-check text-emerald-400 text-base"></i>
+            <span>Next Corporate Line-up: <strong>Scheduled Commercial Bank Panel</strong> &bull; Patna HQ</span>
+          </div>
+          <button onclick="switchPortalTab('offer')" class="px-4 py-2 bg-brand-600 hover:bg-brand-500 rounded-xl text-white font-bold transition">
+            Simulate Corporate Selection & Offer &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 4: OFFER LETTER -->
+      <div id="portal-offer" class="portal-pane hidden space-y-6">
+        <div class="border-b border-slate-800 pb-4 text-center max-w-xl mx-auto space-y-1">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Step 05 & 06: Final Milestone</span>
+          <h2 class="text-xl font-bold text-white">Verified Placement Dossier & Process Closure</h2>
+          <p class="text-xs text-slate-400">Corporate appointment deed executing candidate deployment and complete onboarding closure.</p>
+        </div>
+
+        <div class="bg-white text-slate-900 p-6 sm:p-9 rounded-3xl border-2 border-slate-200 shadow-2xl relative overflow-hidden">
+          <div class="absolute -right-12 top-6 bg-emerald-600 text-white font-black text-[9px] uppercase px-12 py-1 rotate-45 shadow">
+            PROCESS CLOSED
+          </div>
+
+          <div class="flex justify-between items-start border-b border-slate-200 pb-4 mb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 bg-brand-700 text-white rounded-xl flex items-center justify-center font-display font-extrabold text-xl">
+                RV
+              </div>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 font-display leading-tight">RIVALEDGE VENTURES PRIVATE LIMITED</h3>
+                <p class="text-[11px] text-slate-500">Corporate Placement Cell &bull; CIN: U85100BR2026PTC086384</p>
+              </div>
+            </div>
+            <div class="text-right text-[11px] text-slate-500">
+              <div>Candidate Ref: <strong class="font-mono text-brand-700 font-bold" id="offerLetterRefNumber">RV-2026-PENDING</strong></div>
+              <div>Date: <span id="offerLetterDate">September 2026</span></div>
+            </div>
+          </div>
+
+          <div class="space-y-3.5 text-xs text-slate-700 leading-relaxed">
+            <p>Dear <strong class="text-slate-900 text-sm" id="offerCandidateNameLabel">Rahul Kumar</strong>,</p>
+            <p>
+              Following your qualification in the <strong>CBT Online Assessment</strong> and verified completion of the <strong>BFSI Professional Banking Training Program</strong>, we are pleased to confirm your corporate appointment with our partner scheduled commercial banking institution.
+            </p>
+
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200 grid sm:grid-cols-2 gap-3 text-xs">
+              <div><span class="text-slate-500 block">Designation:</span> <strong class="text-slate-900 text-sm">Branch Relationship Executive</strong></div>
+              <div><span class="text-slate-500 block">Offered Annual CTC:</span> <strong class="text-emerald-700 text-sm">₹4,20,000/- Per Annum + Incentives</strong></div>
+              <div><span class="text-slate-500 block">Posting Location:</span> <strong class="text-slate-900">Regional Branch, Patna, Bihar</strong></div>
+              <div><span class="text-slate-500 block">Recruitment Status:</span> <strong class="text-emerald-700">COMPLETED & CLOSED</strong></div>
+            </div>
+
+            <div class="p-3 bg-emerald-50 border border-emerald-300 rounded-xl text-emerald-950 font-semibold text-xs flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-emerald-600 text-sm"></i>
+              <span>Candidate Lifecycle Status: All fee reconciliations, CBT records, and training modules marked as <strong>COMPLETED (Process Closed)</strong>.</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+            <div>
+              Authorized Signatories: <strong class="text-slate-800">Rishikesh Raj / Abhinav Raj (Directors)</strong>
+            </div>
+            <button onclick="downloadOfferDocket()" class="px-5 py-2.5 bg-slate-950 hover:bg-slate-800 text-white font-bold rounded-xl flex items-center gap-2 transition shadow">
+              <i class="fa-solid fa-download"></i> Download Offer Dossier
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modular Footer Placeholder -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Global Message Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs max-w-sm">
+      <div id="toastIcon" class="w-7 h-7 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div id="toastMessage" class="flex-1 font-medium">Notification message here</div>
+    </div>
+  </div>
+
+  <!-- Core JavaScript Logic -->
+  <script>
+    const GOOGLE_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxWpK2aoFHUXsCBBSd93v9MO5kSPrXUOtwYwPzEj_6uOC7yqGl848eR9XPz04loryF_/exec";
+    const BENEFICIARY_UPI = "rivaledgeventuresinfo@okhdfcbank";
+    const BENEFICIARY_NAME = "rivaledge ventures";
+    const ADMIN_SECRET_PIN = "1234";
+
+    let dynamicExamQuestions = [];
+    let examTimerInterval = null;
+    let examSecondsLeft = 0;
+    let currentCandidateRef = "";
+    let dynamicConfiguredFee = 499;
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      toastMsg.innerText = message;
+
+      if (type === 'success') {
+        toastIcon.className = "w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0";
+        toastIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+      } else {
+        toastIcon.className = "w-7 h-7 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0";
+        toastIcon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+      }
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 4200);
+    }
+
+    async function sendDataToScript(payload) {
+      return fetch(GOOGLE_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.readAsDataURL(file);
+          reader.onload = (e) => {
+            const img = new Image();
+            img.src = e.target.result;
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              let width = img.width;
+              let height = img.height;
+              const maxDim = 1200;
+              if (width > maxDim || height > maxDim) {
+                if (width > height) {
+                  height = Math.round((height * maxDim) / width);
+                  width = maxDim;
+                } else {
+                  width = Math.round((width * maxDim) / height);
+                  height = maxDim;
+                }
+              }
+              canvas.width = width;
+              canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, width, height);
+              resolve(canvas.toDataURL('image/jpeg', 0.82));
+            };
+            img.onerror = () => resolve(e.target.result);
+          };
+          reader.onerror = error => reject(error);
+        } else {
+          const reader = new FileReader();
+          reader.readAsDataURL(file);
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = error => reject(error);
+        }
+      });
+    }
+
+    function updateDynamicUPI() {
+      const selectEl = document.getElementById('regProgramSelect');
+      const amt = selectEl ? selectEl.value : dynamicConfiguredFee;
+      
+      const qrLabel = document.getElementById('qrAmountLabel');
+      if (qrLabel) qrLabel.innerText = `Amount: ₹${amt}.00`;
+
+      const upiString = `upi://pay?pa=${BENEFICIARY_UPI}&pn=${encodeURIComponent(BENEFICIARY_NAME)}&am=${amt}&cu=INR`;
+      const qrImg = document.getElementById('dynamicUPIQRCode');
+      if (qrImg) {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiString)}`;
+      }
+    }
+
+    function switchPortalTab(tabKey) {
+      document.querySelectorAll('.portal-pane').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.portal-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-brand-600', 'text-white');
+        btn.classList.add('bg-slate-900', 'text-slate-400');
+      });
+
+      const pane = document.getElementById(`portal-${tabKey}`);
+      const btn = document.getElementById(`tabBtn-${tabKey}`);
+      if (pane) pane.classList.remove('hidden');
+      if (btn) {
+        btn.classList.remove('bg-slate-900', 'text-slate-400');
+        btn.classList.add('bg-brand-600', 'text-white');
+      }
+
+      if (tabKey === 'exam') {
+        startCBTTimer();
+      }
+    }
+
+    // Step 1: Submit Candidate Fee, Files, Generate Unique Reference ID & Unlock Exam
+    async function submitCandidateFee() {
+      const name = document.getElementById('regCandidateName').value.trim();
+      const mobile = document.getElementById('regCandidateMobile').value.trim();
+      const email = document.getElementById('regCandidateEmail').value.trim() || 'N/A';
+      const state = document.getElementById('regCandidateState').value;
+      const amount = document.getElementById('regProgramSelect').value;
+      const qualification = document.getElementById('regQualification').value;
+      const utr = document.getElementById('regUTRInput').value.trim();
+
+      const photoInput = document.getElementById('regCandidatePhoto');
+      const resumeInput = document.getElementById('regCandidateResume');
+      const paymentInput = document.getElementById('regPaymentScreenshot');
+      const submitBtn = document.getElementById('btnSubmitFee');
+
+      if (!name || !mobile || !utr) {
+        showToast('Candidate Name, Mobile, aur 12-digit UTR anivarya hai!', 'error');
+        return;
+      }
+
+      if (utr.length < 6) {
+        showToast('Please enter a valid Bank UTR number!', 'error');
+        return;
+      }
+
+      if (!photoInput.files || photoInput.files.length === 0 ||
+          !resumeInput.files || resumeInput.files.length === 0 ||
+          !paymentInput.files || paymentInput.files.length === 0) {
+        showToast('Photo, Resume aur Payment Screenshot upload karna zaroori hai!', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Generating Reference ID & Uploading Files...';
+
+      try {
+        const photoData = await fileToBase64(photoInput.files[0]);
+        const resumeData = await fileToBase64(resumeInput.files[0]);
+        const paymentData = await fileToBase64(paymentInput.files[0]);
+
+        currentCandidateRef = "RV-2026-" + Math.floor(10000 + Math.random() * 90000);
+        sessionStorage.setItem("candidateRef", currentCandidateRef);
+
+        const payload = {
+          type: 'REGISTRATION_AND_FEE',
+          name: name,
+          mobile: mobile,
+          email: email,
+          state: state,
+          amount: `₹${amount}`,
+          txnId: utr,
+          refNumber: currentCandidateRef,
+          qualification: qualification,
+          resumeName: resumeInput.files[0].name,
+          photoData: photoData,
+          resumeData: resumeData,
+          paymentData: paymentData,
+          score: 'Pending CBT Test',
+          status: 'Fee & Files Verified / Exam Unlocked'
+        };
+
+        await sendDataToScript(payload);
+
+        // Update labels
+        document.getElementById('bannerRefNumberDisplay').innerText = currentCandidateRef;
+        document.getElementById('registrationSuccessBanner').classList.remove('hidden');
+        document.getElementById('examCandidateRefBadge').innerText = currentCandidateRef;
+        document.getElementById('trainingCandidateRefBadge').innerText = currentCandidateRef;
+        document.getElementById('offerCandidateNameLabel').innerText = name;
+        document.getElementById('offerLetterRefNumber').innerText = currentCandidateRef;
+
+        showToast(`Registration Successful! Ref: ${currentCandidateRef}`, 'success');
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Upload Files & Unlock Online CBT Exam';
+
+        switchPortalTab('exam');
+      } catch (err) {
+        console.error("Upload error:", err);
+        showToast("Files upload karne me samasya aayi, dobara koshish karein.", "error");
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Upload Files & Unlock Online CBT Exam';
+      }
+    }
+
+    async function fetchDynamicQuestions() {
+      const container = document.getElementById('dynamicQuestionsWrapper');
+      const badge = document.getElementById('totalQuestionsCountBadge');
+      const timerDisplay = document.getElementById('cbtTimerDisplay');
+      if (!container) return;
+
+      try {
+        const res = await fetch(`${GOOGLE_WEBHOOK_URL}?action=getQuestions&_t=${Date.now()}`);
+        const data = await res.json();
+
+        if (Array.isArray(data) && data.length > 0) {
+          dynamicExamQuestions = data;
+          renderExamQuestions();
+          if (timerDisplay) {
+            timerDisplay.innerText = `${data.length.toString().padStart(2, '0')}:00`;
+          }
+        } else {
+          dynamicExamQuestions = [];
+          if (badge) badge.innerText = "0 Questions";
+          if (timerDisplay) timerDisplay.innerText = "00:00";
+          container.innerHTML = `
+            <div class="bg-slate-900/60 p-8 rounded-2xl border border-slate-800 text-center space-y-2">
+              <i class="fa-solid fa-clipboard-question text-3xl text-amber-400"></i>
+              <h3 class="text-white font-bold text-base">No Questions Uploaded Yet</h3>
+              <p class="text-xs text-slate-400 max-w-sm mx-auto">Please add examination questions to your Google Sheet in the 'Questions' tab.</p>
+            </div>
+          `;
+        }
+      } catch (err) {
+        console.warn("Questions fetch note:", err);
+      }
+    }
+
+    function renderExamQuestions() {
+      const container = document.getElementById('dynamicQuestionsWrapper');
+      const badge = document.getElementById('totalQuestionsCountBadge');
+      if (badge) badge.innerText = `${dynamicExamQuestions.length} Questions`;
+      if (!container) return;
+
+      container.innerHTML = dynamicExamQuestions.map((q, idx) => `
+        <div class="bg-slate-900/90 p-5 sm:p-6 rounded-2xl border border-slate-800 space-y-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 pb-2.5">
+            <span class="font-bold text-indigo-400">Question ${idx + 1} of ${dynamicExamQuestions.length}</span>
+            <span>1 Mark</span>
+          </div>
+
+          <p class="text-sm font-semibold text-white leading-relaxed">${q.text}</p>
+
+          ${q.image ? `
+            <div class="rounded-xl overflow-hidden border border-slate-700 bg-slate-950 p-2 max-w-md mx-auto">
+              <img src="${q.image}" alt="Question Diagram" class="w-full h-auto max-h-56 object-contain rounded-lg">
+            </div>
+          ` : ''}
+
+          <div class="grid sm:grid-cols-2 gap-3 text-xs pt-1">
+            ${q.options.map(opt => `
+              <label class="flex flex-col p-3 rounded-xl bg-slate-800/70 hover:bg-slate-700/80 border border-slate-700 cursor-pointer transition">
+                <div class="flex items-center gap-2.5">
+                  <input type="radio" name="cbtQ_${idx}" value="${opt.key}" class="text-brand-600 focus:ring-0">
+                  <span class="font-bold text-indigo-300 mr-1">${opt.key}.</span>
+                  <span class="text-slate-200">${opt.text}</span>
+                </div>
+                ${opt.image ? `
+                  <div class="mt-2.5 p-1 bg-slate-900 rounded-lg border border-slate-700">
+                    <img src="${opt.image}" alt="Option ${opt.key}" class="w-full h-24 object-contain rounded">
+                  </div>
+                ` : ''}
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Dynamic CBT Timer (1 Question = 1 Minute)
+    function startCBTTimer() {
+      if (examTimerInterval) clearInterval(examTimerInterval);
+
+      const totalQuestions = dynamicExamQuestions && dynamicExamQuestions.length > 0 ? dynamicExamQuestions.length : 10;
+      examSecondsLeft = totalQuestions * 60;
+
+      function updateTimerDisplay() {
+        if (examSecondsLeft <= 0) {
+          clearInterval(examTimerInterval);
+          const timerDisplay = document.getElementById('cbtTimerDisplay');
+          if (timerDisplay) timerDisplay.innerText = "00:00";
+          showToast("Samay samapt ho gaya! Exam automatic submit ho raha hai...", "info");
+          submitCBTExam();
+          return;
+        }
+
+        const mins = Math.floor(examSecondsLeft / 60);
+        const secs = examSecondsLeft % 60;
+        const timerDisplay = document.getElementById('cbtTimerDisplay');
+        if (timerDisplay) {
+          timerDisplay.innerText = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        examSecondsLeft--;
+      }
+
+      updateTimerDisplay();
+      examTimerInterval = setInterval(updateTimerDisplay, 1000);
+    }
+
+    // Step 2: Submit CBT Exam & Display Score Card with Reference ID
+    async function submitCBTExam() {
+      if (dynamicExamQuestions.length === 0) {
+        showToast("No exam questions currently active!", "error");
+        return;
+      }
+
+      let answeredCount = 0;
+      let score = 0;
+
+      dynamicExamQuestions.forEach((q, idx) => {
+        const selected = document.querySelector(`input[name="cbtQ_${idx}"]:checked`);
+        if (selected) {
+          answeredCount++;
+          if (selected.value.trim().toUpperCase() === q.correct.trim().toUpperCase()) {
+            score++;
+          }
+        }
+      });
+
+      if (answeredCount < dynamicExamQuestions.length && examSecondsLeft > 0) {
+        showToast(`Please answer all ${dynamicExamQuestions.length} questions before submitting!`, 'error');
+        return;
+      }
+
+      const total = dynamicExamQuestions.length;
+      const percentage = Math.round((score / total) * 100);
+      const candidateName = document.getElementById('regCandidateName').value.trim() || 'Candidate';
+      const candidateMobile = document.getElementById('regCandidateMobile').value.trim() || 'N/A';
+      const candidateState = document.getElementById('regCandidateState').value || 'Bihar';
+      const submitBtn = document.getElementById('btnSubmitExam');
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Grading & Syncing Scorecard...';
+      }
+
+      const examStatus = percentage >= 50 ? 'Exam Passed / Qualified for Training' : 'Needs Re-assessment';
+      const submissionRef = currentCandidateRef || sessionStorage.getItem("candidateRef") || ("RV-2026-" + Math.floor(10000 + Math.random() * 90000));
+
+      await sendDataToScript({
+        type: 'CBT_EXAM_SUBMISSION',
+        name: candidateName,
+        mobile: candidateMobile,
+        state: candidateState,
+        refNumber: submissionRef,
+        score: `${score} / ${total} (${percentage}%)`,
+        status: examStatus
+      });
+
+      if (examTimerInterval) clearInterval(examTimerInterval);
+
+      document.getElementById('cbtTestContainer').classList.add('hidden');
+      const resultBox = document.getElementById('cbtResultBox');
+      resultBox.classList.remove('hidden');
+
+      resultBox.innerHTML = `
+        <div class="w-16 h-16 bg-emerald-500/20 text-emerald-400 rounded-3xl flex items-center justify-center mx-auto text-3xl">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <h3 class="text-2xl font-extrabold text-white font-display">CBT Exam Result & Score Card</h3>
+        
+        <div class="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-5 text-left space-y-3 mt-4 text-xs">
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400">Reference Number:</span>
+            <strong class="text-amber-400 font-mono text-sm">${submissionRef}</strong>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400">Candidate Name:</span>
+            <strong class="text-white text-sm">${candidateName}</strong>
+          </div>
+          <div class="flex justify-between border-b border-slate-800 pb-2">
+            <span class="text-slate-400">Total Marks Scored:</span>
+            <strong class="text-emerald-400 text-sm">${score} / ${total} (${percentage}%)</strong>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Assessment Status:</span>
+            <span class="px-2.5 py-0.5 rounded-full font-bold ${percentage >= 50 ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">
+              ${examStatus}
+            </span>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-400 max-w-md mx-auto pt-2">
+          Aapka verified assessment score Google Sheets Placement Ledger me successfully sync kar diya gaya hai.
+        </p>
+
+        <div class="pt-4 flex justify-center gap-3">
+          <button onclick="switchPortalTab('training')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs uppercase tracking-wider transition">
+            Proceed to Training Dashboard &rarr;
+          </button>
+        </div>
+      `;
+
+      showToast(`Exam graded: ${score}/${total} (${percentage}%). Ref: ${submissionRef}`, 'success');
+    }
+
+    function downloadOfferDocket() {
+      showToast('Downloading verified offer letter and onboarding closure PDF dossier...', 'info');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedRef = sessionStorage.getItem("candidateRef");
+      if (savedRef) {
+        currentCandidateRef = savedRef;
+        document.getElementById('examCandidateRefBadge').innerText = savedRef;
+        document.getElementById('trainingCandidateRefBadge').innerText = savedRef;
+        document.getElementById('offerLetterRefNumber').innerText = savedRef;
+      }
+
+      // Check query parameter for initial tab navigation (e.g. ?tab=pay)
+      const urlParams = new URLSearchParams(window.location.search);
+      const tab = urlParams.get('tab') || 'pay';
+      switchPortalTab(tab);
+
+      updateDynamicUPI();
+      fetchDynamicQuestions();
+    });
+  </script>
+
+  <!-- Modular Scripts -->
+  <script src="navbar.js"></script>
+  <script src="footer.js"></script>
+</body>
+</html>

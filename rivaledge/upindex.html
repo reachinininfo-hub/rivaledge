@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candidate Recruitment & Exam Console | RivalEdge Ventures Pvt. Ltd.</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            upred: {
+              50: '#fff1f2', 100: '#ffe4e6', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c', 800: '#9f1239',
+            },
+            darknavy: {
+              900: '#0b1329', 950: '#060a17',
+            },
+            accent: {
+              400: '#fbbf24', 500: '#f59e0b', 600: '#d97706',
+            },
+            brand: {
+              50: '#eef6ff', 100: '#d9ebff', 500: '#1d63ed', 600: '#0f4bd8', 700: '#0c3cb0',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- EMBEDDED STYLES (From style.css) -->
+  <style>
+    :root {
+      --color-brand-200: #bfdbfe;
+      --color-brand-400: #60a5fa;
+      --color-brand-500: #1d63ed;
+      --color-brand-600: #0f4bd8;
+      --color-accent-500: #f59e0b;
+      --color-accent-600: #d97706;
+      --color-upred-50: #fff1f2;
+      --color-upred-600: #e11d48;
+      --color-upred-700: #be123c;
+    }
+    .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+    html { scroll-padding-top: 115px; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    .glass-card { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+    @keyframes marqueeSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee { display: flex; width: max-content; animation: marqueeSlide 28s linear infinite; }
+    .animate-marquee:hover { animation-play-state: paused; }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] text-slate-800 antialiased font-sans min-h-screen flex flex-col selection:bg-upred-600 selection:text-white pt-[115px]">
+
+  <!-- FIXED NAVBAR CONTAINER (From navbar.js) -->
+  <div id="fixed-navbar-wrapper" class="fixed top-0 left-0 w-full z-[9999] shadow-lg bg-white">
+    <header class="bg-darknavy-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800 tracking-wide">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 justify-center md:justify-start">
+          <span class="inline-flex items-center gap-1.5 text-amber-400 font-semibold"><i class="fa-solid fa-shield-halved"></i> CIN: U85100BR2026PTC086384</span>
+          <span class="hidden sm:inline text-slate-700">|</span>
+          <span class="inline-flex items-center gap-1.5 text-slate-300"><i class="fa-solid fa-location-dot text-upred-500"></i> Bhutnath Metro Station, CP-83, Patna - 800026</span>
+        </div>
+        <div class="flex items-center gap-4 text-[11px] sm:text-xs">
+          <a href="mailto:rivaledgeventurespvtltd@gmail.com" class="hover:text-white transition flex items-center gap-1"><i class="fa-regular fa-envelope text-upred-500"></i> rivaledgeventurespvtltd@gmail.com</a>
+          <span class="text-slate-700">|</span>
+          <a href="candidate-portal.html?tab=pay" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1"><i class="fa-solid fa-bolt"></i> Candidate Portal</a>
+        </div>
+      </div>
+    </header>
+
+    <nav class="bg-white/95 backdrop-blur-md border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 sm:h-24 w-full">
+          <div class="flex items-center gap-4 sm:gap-6 shrink-0 mr-auto">
+            <a href="index.html#home" class="flex items-center gap-3 py-1 group">
+              <div class="h-14 w-14 sm:h-16 sm:w-16 flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+                  <defs><linearGradient id="pureGoldNavFixed" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff4c2"/><stop offset="100%" stop-color="#f59e0b"/></linearGradient></defs>
+                  <path d="M 12 74 Q 45 86 84 48" fill="none" stroke="url(#pureGoldNavFixed)" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M 22 70 L 22 24 L 46 24 Q 58 24 58 36 Q 58 48 46 48 L 22 48 M 38 48 L 54 70" fill="none" stroke="url(#pureGoldNavFixed)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="flex flex-col">
+                <span class="font-display font-black text-2xl sm:text-3xl tracking-tight text-slate-900 leading-tight">RivalEdge<span class="text-upred-600">.</span></span>
+                <span class="text-[10px] sm:text-xs font-bold tracking-widest text-slate-400 uppercase -mt-0.5 whitespace-nowrap">VENTURES PRIVATE LIMITED</span>
+              </div>
+            </a>
+          </div>
+
+          <div class="hidden lg:flex items-center gap-7 font-bold text-sm text-slate-700 shrink-0">
+            <a href="index.html#home" class="hover:text-upred-600 transition">Home</a>
+            <a href="index.html#jobs" class="hover:text-upred-600 transition">Job Openings</a>
+            <a href="index.html#workflow" class="hover:text-upred-600 transition">6-Step Workflow</a>
+            <a href="index.html#success-stories" class="hover:text-upred-600 transition">Success Stories</a>
+            <a href="index.html#team" class="hover:text-upred-600 transition">About Us</a>
+            <a href="index.html#contact" class="hover:text-upred-600 transition">Contact HQ</a>
+          </div>
+
+          <div class="flex items-center gap-3 shrink-0 ml-4">
+            <a href="candidate-portal.html?tab=pay" class="inline-flex items-center gap-2 bg-gradient-to-r from-upred-600 to-rose-600 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-lg transition">
+              <i class="fa-solid fa-qrcode text-amber-300"></i><span>Pay Exam Fee & Register</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MAIN STANDALONE CONSOLE -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 sm:py-12">
+    
+    <div class="text-center max-w-3xl mx-auto space-y-2 mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-upred-50 text-upred-700 border border-upred-200 text-xs font-bold uppercase tracking-wider">
+        <i class="fa-solid fa-server"></i> Live Google Sheets Connected Pipeline
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black font-heading text-slate-900">Candidate Recruitment & Exam Console</h1>
+      <p class="text-slate-600 text-xs sm:text-sm">
+        Complete your screening fee verification, attempt the proctored CBT test easily, and track your placement onboarding docket.
+      </p>
+    </div>
+
+    <!-- Stepper Navigation Tabs -->
+    <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-8">
+      <button onclick="switchPortalTab('pay')" id="tabBtn-pay" class="portal-tab-btn active px-4 py-2.5 rounded-2xl text-xs font-bold bg-upred-600 text-white flex items-center gap-2 shadow-md transition">
+        <i class="fa-solid fa-credit-card"></i> 1. Fee & Registration
+      </button>
+      <button onclick="switchPortalTab('exam')" id="tabBtn-exam" class="portal-tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 flex items-center gap-2 shadow-sm transition">
+        <i class="fa-solid fa-laptop-code"></i> 2. Online CBT Exam
+      </button>
+      <button onclick="switchPortalTab('training')" id="tabBtn-training" class="portal-tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 flex items-center gap-2 shadow-sm transition">
+        <i class="fa-solid fa-graduation-cap"></i> 3. BFSI Training Tracker
+      </button>
+      <button onclick="switchPortalTab('offer')" id="tabBtn-offer" class="portal-tab-btn px-4 py-2.5 rounded-2xl text-xs font-bold bg-white text-slate-700 hover:bg-slate-50 border border-slate-200 flex items-center gap-2 shadow-sm transition">
+        <i class="fa-solid fa-stamp"></i> 4. Offer Letter & File Closure
+      </button>
+    </div>
+
+    <!-- Clean Card Container -->
+    <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-xl">
+      
+      <!-- TAB 1: REGISTRATION, FILES & REAL UPI QR CODE -->
+      <div id="portal-pay" class="portal-pane space-y-6">
+        <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row justify-between sm:items-center gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-upred-600">Step 01: Screening & Authentication</span>
+            <h2 class="text-xl font-black text-slate-900 font-heading">Assessment Fee Verification & Slot Booking</h2>
+          </div>
+          <span class="text-xs bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full font-mono font-bold">
+            Live Webhook Active
+          </span>
+        </div>
+
+        <div id="registrationSuccessBanner" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+              <span class="text-slate-600 block">Candidate Registration Verified & Saved:</span>
+              <span class="text-slate-900 font-bold text-sm">Reference ID: <strong class="text-upred-600 font-mono" id="bannerRefNumberDisplay">RV-2026-00000</strong></span>
+            </div>
+          </div>
+          <button onclick="switchPortalTab('exam')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow">
+            Start CBT Exam Now &rarr;
+          </button>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-8 items-center text-xs">
+          <div class="md:col-span-7 space-y-4">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Candidate Full Name *</label>
+              <input type="text" id="regCandidateName" value="Rahul Kumar" required placeholder="Enter full name" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-upred-600 text-sm">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">WhatsApp Mobile *</label>
+                <input type="tel" id="regCandidateMobile" value="9876543210" required placeholder="10-digit mobile" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-upred-600 text-sm">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Email Address</label>
+                <input type="email" id="regCandidateEmail" value="rahul.patna@gmail.com" placeholder="email@domain.com" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-slate-900 focus:outline-none focus:border-upred-600 text-sm">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Candidate State *</label>
+                <select id="regCandidateState" required class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                  <option value="Bihar">Bihar</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Jharkhand">Jharkhand</option>
+                  <option value="West Bengal">West Bengal</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Highest Qualification</label>
+                <select id="regQualification" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                  <option>B.Com / B.A / B.Sc Graduate</option>
+                  <option>MBA / PGDM Post Graduate</option>
+                  <option>B.Tech / BCA Graduate</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-slate-50 rounded-2xl border border-slate-200">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Candidate Photo *</label>
+                <input type="file" id="regCandidatePhoto" accept="image/*" required class="w-full bg-white border border-slate-300 rounded-lg p-1.5 text-xs text-slate-700">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Resume (PDF/DOC) *</label>
+                <input type="file" id="regCandidateResume" accept=".pdf,.doc,.docx" required class="w-full bg-white border border-slate-300 rounded-lg p-1.5 text-xs text-slate-700">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block font-semibold text-amber-700 mb-1">Payment Screenshot / Receipt *</label>
+                <input type="file" id="regPaymentScreenshot" accept="image/*" required class="w-full bg-white border border-slate-300 rounded-lg p-1.5 text-xs text-slate-700">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Assessment Track Fee</label>
+                <select id="regProgramSelect" onchange="updateDynamicUPI()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-slate-900">
+                  <option value="499">BFSI Foundation CBT Exam — ₹499</option>
+                  <option value="999">Fast-Track Bank Placement Track — ₹999</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-upred-600 mb-1">12-Digit UPI UTR Number *</label>
+                <input type="text" id="regUTRInput" placeholder="e.g. 423891827361" class="w-full bg-slate-50 border-2 border-upred-300 rounded-xl px-3.5 py-2.5 text-slate-900 font-mono text-sm">
+              </div>
+            </div>
+
+            <button onclick="submitCandidateFee()" id="btnSubmitFee" class="w-full py-3.5 rounded-xl bg-upred-600 hover:bg-upred-700 text-white font-bold text-sm shadow-xl flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload Files & Unlock Online CBT Exam
+            </button>
+          </div>
+
+          <div class="md:col-span-5 bg-slate-50 p-6 rounded-3xl border border-slate-200 text-center space-y-4 shadow-sm">
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-upred-600">Scan & Pay Using Any UPI App</span>
+            <div class="bg-white p-3 rounded-2xl inline-block shadow-lg border-2 border-slate-200">
+              <img id="dynamicUPIQRCode" src="" alt="RivalEdge UPI Payment QR" class="w-40 h-40 object-contain mx-auto">
+            </div>
+            <div class="text-xs space-y-1">
+              <div class="text-slate-600 font-medium">Beneficiary: <strong class="text-slate-900">rivaledge ventures</strong></div>
+              <div class="text-slate-500 text-[11px]">IDBI Bank 0812 &bull; <span class="font-mono text-upred-600 font-bold">rivaledgeventuresinfo@okhdfcbank</span></div>
+              <div class="text-upred-600 font-black text-base pt-1" id="qrAmountLabel">Amount: ₹499.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: LIVE ONLINE CBT EXAM -->
+      <div id="portal-exam" class="portal-pane hidden space-y-6">
+        <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">Step 02: Online Assessment Evaluation</span>
+            <h2 class="text-xl font-black text-slate-900 font-heading">BFSI Core Competency & Aptitude Exam</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Reference ID: <strong class="text-upred-600 font-mono text-sm" id="examCandidateRefBadge">Pending</strong></p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="bg-indigo-50 border border-indigo-200 px-3.5 py-1.5 rounded-xl text-xs font-mono text-indigo-700 font-bold">
+              Remaining: <span id="cbtTimerDisplay">00:00</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="cbtTestContainer" class="space-y-6">
+          <div id="dynamicQuestionsWrapper" class="space-y-6"></div>
+          <button onclick="submitCBTExam()" id="btnSubmitExam" class="w-full py-3.5 rounded-xl bg-upred-600 text-white font-bold text-sm shadow-xl transition">
+            Finalize CBT Assessment & Sync Score
+          </button>
+        </div>
+        <div id="cbtResultBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-3xl p-6 text-center space-y-4"></div>
+      </div>
+
+      <!-- TAB 3: TRAINING TRACKER -->
+      <div id="portal-training" class="portal-pane hidden space-y-6">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Step 03 & 04: Practical Readiness</span>
+          <h2 class="text-xl font-black text-slate-900 font-heading">BFSI Finishing School & Mock Interview Prep</h2>
+        </div>
+        <div class="space-y-4 text-xs">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+            <div><strong>Module 01: Finacle CBS Operations</strong><p class="text-slate-500">Account creation, NEFT/RTGS mandate, CASA sales.</p></div>
+            <span class="text-emerald-600 font-bold">Completed</span>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+            <div><strong>Module 02: Credit Underwriting</strong><p class="text-slate-500">ITR computation, CIBIL analysis.</p></div>
+            <span class="text-emerald-600 font-bold">Completed</span>
+          </div>
+        </div>
+        <button onclick="switchPortalTab('offer')" class="w-full py-3 bg-upred-600 text-white font-bold rounded-xl text-xs transition">
+          View Offer Letter &rarr;
+        </button>
+      </div>
+
+      <!-- TAB 4: OFFER LETTER -->
+      <div id="portal-offer" class="portal-pane hidden space-y-6">
+        <div class="bg-white text-slate-900 p-6 sm:p-9 rounded-3xl border-2 border-slate-200 shadow-2xl relative">
+          <h3 class="font-bold text-lg text-slate-900 font-heading">RIVALEDGE VENTURES PRIVATE LIMITED</h3>
+          <p class="text-xs text-slate-500 mb-4">Corporate Placement Cell &bull; CIN: U85100BR2026PTC086384</p>
+          <p class="text-xs text-slate-700">Dear <strong id="offerCandidateNameLabel">Rahul Kumar</strong>, your appointment is confirmed as Branch Relationship Executive with ₹4,20,000/- CTC.</p>
+          <button onclick="downloadOfferDocket()" class="mt-4 px-5 py-2.5 bg-slate-900 text-white font-bold rounded-xl text-xs flex items-center gap-2">
+            <i class="fa-solid fa-download"></i> Download Offer Dossier
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER PLACEHOLDER (From footer.js) -->
+  <div id="footer-placeholder"></div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs max-w-sm">
+      <div id="toastIcon" class="w-7 h-7 rounded-xl bg-upred-500/20 text-upred-400 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div id="toastMessage" class="flex-1 font-medium">Notification message here</div>
+    </div>
+  </div>
+
+  <!-- EMBEDDED COMPLETE MERGED JAVASCRIPT (Config, Footer, Portal, Navbar logic) -->
+  <script>
+    const GOOGLE_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxWpK2aoFHUXsCBBSd93v9MO5kSPrXUOtwYwPzEj_6uOC7yqGl848eR9XPz04loryF_/exec";
+    const BENEFICIARY_UPI = "rivaledgeventuresinfo@okhdfcbank";
+    const BENEFICIARY_NAME = "rivaledge ventures";
+    const ADMIN_SECRET_PIN = "1234";
+
+    const candidateSecurityState = { feeVerified: false, examPassed: false, trainingCompleted: false };
+    let dynamicExamQuestions = [];
+    let examTimerInterval = null;
+    let examSecondsLeft = 0;
+    let currentCandidateRef = "";
+    let dynamicConfiguredFee = 499;
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      if (!toast || !toastMsg) return;
+      toastMsg.innerText = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => { toast.classList.add('translate-y-20', 'opacity-0'); }, 4200);
+    }
+
+    async function sendDataToScript(payload) {
+      return fetch(GOOGLE_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+      });
+    }
+
+    function updateDynamicUPI() {
+      const selectEl = document.getElementById('regProgramSelect');
+      const amt = selectEl ? selectEl.value : dynamicConfiguredFee;
+      const qrLabel = document.getElementById('qrAmountLabel');
+      if (qrLabel) qrLabel.innerText = `Amount: ₹${amt}.00`;
+      const upiString = `upi://pay?pa=${BENEFICIARY_UPI}&pn=${encodeURIComponent(BENEFICIARY_NAME)}&am=${amt}&cu=INR`;
+      const qrImg = document.getElementById('dynamicUPIQRCode');
+      if (qrImg) {
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(upiString)}`;
+      }
+    }
+
+    function switchPortalTab(tabKey) {
+      if (tabKey === 'exam' && !candidateSecurityState.feeVerified) {
+        showToast('Security Alert: Please complete Step 1 first!', 'error');
+        return;
+      }
+      document.querySelectorAll('.portal-pane').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.portal-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-upred-600', 'text-white', 'shadow-md');
+        btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+      });
+      document.getElementById(`portal-${tabKey}`).classList.remove('hidden');
+      document.getElementById(`tabBtn-${tabKey}`).classList.remove('bg-white', 'text-slate-700');
+      document.getElementById(`tabBtn-${tabKey}`).classList.add('bg-upred-600', 'text-white');
+      if (tabKey === 'exam') startCBTTimer();
+    }
+
+    async function submitCandidateFee() {
+      const name = document.getElementById('regCandidateName').value.trim();
+      const mobile = document.getElementById('regCandidateMobile').value.trim();
+      const utr = document.getElementById('regUTRInput').value.trim();
+      const photo = document.getElementById('regCandidatePhoto').files[0];
+      const resume = document.getElementById('regCandidateResume').files[0];
+      const payment = document.getElementById('regPaymentScreenshot').files[0];
+
+      if (!name || !mobile || !utr || !photo || !resume || !payment) {
+        showToast('All fields and file attachments are mandatory!', 'error');
+        return;
+      }
+
+      currentCandidateRef = "RV-2026-" + Math.floor(10000 + Math.random() * 90000);
+      sessionStorage.setItem("candidateRef", currentCandidateRef);
+      sessionStorage.setItem("candidateName", name);
+
+      const photoData = await fileToBase64(photo);
+      const resumeData = await fileToBase64(resume);
+      const paymentData = await fileToBase64(payment);
+
+      await sendDataToScript({
+        type: 'REGISTRATION_AND_FEE',
+        name: name, mobile: mobile, refNumber: currentCandidateRef, txnId: utr,
+        photoData: photoData, resumeData: resumeData, paymentData: paymentData, status: 'Verified'
+      });
+
+      candidateSecurityState.feeVerified = true;
+      document.getElementById('bannerRefNumberDisplay').innerText = currentCandidateRef;
+      document.getElementById('registrationSuccessBanner').classList.remove('hidden');
+      showToast('Registration successful! Reference ID generated.', 'success');
+      switchPortalTab('exam');
+    }
+
+    async function fetchDynamicQuestions() {
+      try {
+        const res = await fetch(`${GOOGLE_WEBHOOK_URL}?action=getQuestions&_t=${Date.now()}`);
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          dynamicExamQuestions = data;
+          renderExamQuestions();
+        }
+      } catch (err) { console.warn("Questions fallback note"); }
+    }
+
+    function renderExamQuestions() {
+      const container = document.getElementById('dynamicQuestionsWrapper');
+      if (!container) return;
+      container.innerHTML = dynamicExamQuestions.map((q, idx) => `
+        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+          <p class="text-sm font-bold text-slate-900">${idx + 1}. ${q.text}</p>
+          <div class="grid sm:grid-cols-2 gap-2 text-xs">
+            ${q.options.map(opt => `
+              <label class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center gap-2 cursor-pointer">
+                <input type="radio" name="cbtQ_${idx}" value="${opt.key}">
+                <span><strong>${opt.key}.</strong>${opt.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function startCBTTimer() {
+      examSecondsLeft = 600;
+      if (examTimerInterval) clearInterval(examTimerInterval);
+      examTimerInterval = setInterval(() => {
+        if (examSecondsLeft <= 0) { clearInterval(examTimerInterval); submitCBTExam(); return; }
+        const m = Math.floor(examSecondsLeft / 60);
+        const s = examSecondsLeft % 60;
+        document.getElementById('cbtTimerDisplay').innerText = `${m}:${s < 10 ? '0' : ''}${s}`;
+        examSecondsLeft--;
+      }, 1000);
+    }
+
+    async function submitCBTExam() {
+      let score = 0;
+      dynamicExamQuestions.forEach((q, idx) => {
+        const sel = document.querySelector(`input[name="cbtQ_${idx}"]:checked`);
+        if (sel && sel.value.trim().toUpperCase() === q.correct.trim().toUpperCase()) score++;
+      });
+      candidateSecurityState.examPassed = true;
+      candidateSecurityState.trainingCompleted = true;
+      document.getElementById('cbtTestContainer').classList.add('hidden');
+      document.getElementById('cbtResultBox').classList.remove('hidden');
+      document.getElementById('cbtResultBox').innerHTML = `<h4 class="text-xl font-bold text-emerald-800">Exam Passed! Score: ${score} / ${dynamicExamQuestions.length}</h4><button onclick="switchPortalTab('training')" class="mt-3 px-4 py-2 bg-upred-600 text-white rounded-xl text-xs font-bold">Go to Training &rarr;</button>`;
+      showToast('Exam submitted successfully!', 'success');
+    }
+
+    function downloadOfferDocket() {
+      showToast('Downloading offer dossier PDF...', 'success');
+    }
+
+    function renderRivalEdgeNavbar() {
+      document.getElementById('navbar-placeholder').innerHTML = `
+        <div class="fixed top-0 left-0 w-full z-[9999] shadow bg-white">
+          <nav class="max-w-7xl mx-auto px-4 flex justify-between items-center h-20">
+            <a href="index.html" class="font-black text-2xl text-slate-900">RivalEdge<span class="text-upred-600">.</span></a>
+            <a href="index.html" class="text-xs font-bold text-upred-600">&larr; Back to Home</a>
+          </nav>
+        </div>
+      `;
+    }
+
+    function renderRivalEdgeFooter() {
+      document.getElementById('footer-placeholder').innerHTML = `
+        <footer class="bg-slate-950 text-slate-400 text-xs py-10 border-t border-slate-800 mt-auto text-center">
+          <p>&copy; 2026 RivalEdge Ventures Private Limited. All Rights Reserved.</p>
+        </footer>
+      `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRivalEdgeNavbar();
+      renderRivalEdgeFooter();
+      updateDynamicUPI();
+      fetchDynamicQuestions();
+      const urlParams = new URLSearchParams(window.location.search);
+      switchPortalTab(urlParams.get('tab') || 'pay');
+    });
+  </script>
+</body>
+</html>

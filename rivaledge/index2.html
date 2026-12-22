@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RivalEdge Ventures Pvt. Ltd. | India's Leading BFSI Training & Placement Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            upred: {
+              50: '#fff1f2',
+              100: '#ffe4e6',
+              500: '#f43f5e',
+              600: '#e11d48',
+              700: '#be123c',
+              800: '#9f1239',
+            },
+            darknavy: {
+              900: '#0b1329',
+              950: '#060a17',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #0f172a; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    @keyframes marqueeSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeSlide 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-[#F8F9FA] text-slate-800 antialiased font-sans flex flex-col min-h-screen pt-[115px]">
+
+  <!-- TOP FIXED NAVBAR WRAPPER -->
+  <div id="fixed-navbar-wrapper" class="fixed top-0 left-0 w-full z-[9999] shadow-lg bg-white">
+    
+    <!-- Top Announcement Bar -->
+    <header class="bg-darknavy-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800 tracking-wide">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 justify-center md:justify-start">
+          <span class="inline-flex items-center gap-1.5 text-amber-400 font-semibold">
+            <i class="fa-solid fa-shield-halved"></i> CIN: U85100BR2026PTC086384
+          </span>
+          <span class="hidden sm:inline text-slate-700">|</span>
+          <span class="inline-flex items-center gap-1.5 text-slate-300">
+            <i class="fa-solid fa-location-dot text-upred-500"></i> Bhutnath Metro Station, CP-83, Patna - 800026
+          </span>
+        </div>
+        <div class="flex items-center gap-4 text-[11px] sm:text-xs">
+          <a href="mailto:rivaledgeventurespvtltd@gmail.com" class="hover:text-white transition flex items-center gap-1">
+            <i class="fa-regular fa-envelope text-upred-500"></i> rivaledgeventurespvtltd@gmail.com
+          </a>
+          <span class="text-slate-700">|</span>
+          <a href="candidate-portal.html?tab=pay" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
+            <i class="fa-solid fa-bolt"></i> Candidate Portal
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Navigation Bar -->
+    <nav class="bg-white/95 backdrop-blur-md border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20 sm:h-24 w-full">
+          
+          <!-- Logo & Explore Tracks Dropdown -->
+          <div class="flex items-center gap-4 sm:gap-6 shrink-0 mr-auto">
+            <a href="#home" class="flex items-center gap-3 py-1 group">
+              <div class="h-14 w-14 sm:h-16 sm:w-16 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                <svg viewBox="0 0 100 100" class="w-full h-full overflow-visible">
+                  <defs>
+                    <linearGradient id="pureGoldNavFixed" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fff4c2"/>
+                      <stop offset="25%" stop-color="#f59e0b"/>
+                      <stop offset="60%" stop-color="#b45309"/>
+                      <stop offset="85%" stop-color="#d97706"/>
+                      <stop offset="100%" stop-color="#fef08a"/>
+                    </linearGradient>
+                    <filter id="goldGlowNavFixed" x="-20%" y="-20%" width="150%" height="150%">
+                      <feDropShadow dx="1" dy="3" stdDeviation="2.5" flood-color="#78350f" flood-opacity="0.5"/>
+                      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#000000" flood-opacity="0.3"/>
+                    </filter>
+                  </defs>
+                  <path d="M 12 74 Q 45 86 84 48" fill="none" stroke="url(#pureGoldNavFixed)" stroke-width="5" stroke-linecap="round" filter="url(#goldGlowNavFixed)"/>
+                  <path d="M 22 70 L 22 24 L 46 24 Q 58 24 58 36 Q 58 48 46 48 L 22 48 M 38 48 L 54 70" fill="none" stroke="url(#pureGoldNavFixed)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#goldGlowNavFixed)"/>
+                  <path d="M 52 36 L 68 70 L 84 18" fill="none" stroke="url(#pureGoldNavFixed)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#goldGlowNavFixed)"/>
+                  <polygon points="84,10 93,24 75,22" fill="url(#pureGoldNavFixed)" filter="url(#goldGlowNavFixed)"/>
+                </svg>
+              </div>
+
+              <div class="flex flex-col">
+                <span class="font-heading font-black text-2xl sm:text-3xl tracking-tight text-slate-900 leading-tight">
+                  RivalEdge<span class="text-upred-600">.</span>
+                </span>
+                <span class="text-[10px] sm:text-xs font-bold tracking-widest text-slate-400 uppercase -mt-0.5 whitespace-nowrap">
+                  VENTURES PRIVATE LIMITED
+                </span>
+              </div>
+            </a>
+
+            <!-- Explore Programs Dropdown -->
+            <div class="relative hidden xl:block" id="exploreDropdownContainer">
+              <button onclick="toggleGlobalExploreDropdown(event)" class="flex items-center gap-2 bg-upred-50 hover:bg-upred-100 text-upred-700 border border-upred-200 px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-sm">
+                <i class="fa-solid fa-grid-2 text-[11px]"></i>
+                <span>Explore Tracks</span>
+                <i class="fa-solid fa-chevron-down text-[9px] transition-transform" id="globalDropdownArrow"></i>
+              </button>
+
+              <div id="globalExploreDropdownMenu" class="hidden absolute left-0 mt-3 w-80 bg-white rounded-2xl shadow-2xl border border-slate-200 p-3 space-y-1 z-50">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1 block">5 Direct Placement Tracks</span>
+                <a href="#courses" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                  <div>
+                    <div class="text-xs font-bold text-slate-900 group-hover:text-upred-600">Smart Banking BRE</div>
+                    <div class="text-[10px] text-slate-500">15 Days &bull; ₹18k – ₹20k CTC</div>
+                  </div>
+                  <span class="text-[10px] bg-upred-50 text-upred-600 font-bold px-2 py-0.5 rounded">Fast-Track</span>
+                </a>
+                <a href="#courses" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                  <div>
+                    <div class="text-xs font-bold text-slate-900 group-hover:text-upred-600">Smart Banking Micro</div>
+                    <div class="text-[10px] text-slate-500">15 Days &bull; ₹18k – ₹25k CTC</div>
+                  </div>
+                  <span class="text-[10px] bg-amber-50 text-amber-700 font-bold px-2 py-0.5 rounded">In-Demand</span>
+                </a>
+                <a href="#courses" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                  <div>
+                    <div class="text-xs font-bold text-slate-900 group-hover:text-upred-600">Future Banking GB</div>
+                    <div class="text-[10px] text-slate-500">45 Days &bull; ₹20k – ₹30k CTC</div>
+                  </div>
+                  <span class="text-[10px] bg-blue-50 text-blue-700 font-bold px-2 py-0.5 rounded">Flagship</span>
+                </a>
+                <a href="#courses" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                  <div>
+                    <div class="text-xs font-bold text-slate-900 group-hover:text-upred-600">Pro Banking Insurance</div>
+                    <div class="text-[10px] text-slate-500">30 Days &bull; ₹20k – ₹35k CTC</div>
+                  </div>
+                  <span class="text-[10px] bg-purple-50 text-purple-700 font-bold px-2 py-0.5 rounded">Advanced</span>
+                </a>
+                <a href="#courses" class="flex items-center justify-between p-2.5 rounded-xl hover:bg-slate-50 transition group">
+                  <div>
+                    <div class="text-xs font-bold text-slate-900 group-hover:text-upred-600">Pro Banking Operation</div>
+                    <div class="text-[10px] text-slate-500">21 Days &bull; Step-up to ₹20k</div>
+                  </div>
+                  <span class="text-[10px] bg-teal-50 text-teal-700 font-bold px-2 py-0.5 rounded">Career Track</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Nav Links -->
+          <div class="hidden lg:flex items-center gap-7 font-bold text-sm text-slate-700 shrink-0">
+            <a href="#home" class="hover:text-upred-600 transition">Home</a>
+            <a href="#jobs" class="hover:text-upred-600 transition">Job Openings</a>
+            <a href="#team" class="hover:text-upred-600 transition">About Us</a>
+
+            <!-- More Dropdown -->
+            <div class="relative" id="moreDropdownContainer">
+              <button onclick="toggleMoreDropdown(event)" class="flex items-center gap-1.5 hover:text-upred-600 transition focus:outline-none py-2">
+                <span>More</span>
+                <i class="fa-solid fa-chevron-down text-[9px] transition-transform" id="moreDropdownArrow"></i>
+              </button>
+              <div id="moreDropdownMenu" class="hidden absolute left-0 mt-2 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 space-y-1 z-50">
+                <a href="#workflow" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-700 hover:text-upred-600 text-xs font-medium transition">
+                  <i class="fa-solid fa-arrows-split-up-and-left text-slate-400"></i>
+                  <span>6-Step Workflow</span>
+                </a>
+                <a href="#success-stories" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-700 hover:text-upred-600 text-xs font-medium transition">
+                  <i class="fa-solid fa-trophy text-amber-500"></i>
+                  <span>Success Stories</span>
+                </a>
+                <a href="#contact" class="flex items-center gap-2.5 px-3 py-2 rounded-xl hover:bg-slate-50 text-slate-700 hover:text-upred-600 text-xs font-medium transition">
+                  <i class="fa-solid fa-headset text-slate-400"></i>
+                  <span>Contact HQ</span>
+                </a>
+              </div>
+            </div>
+
+            <a href="candidate-portal.html" class="flex items-center gap-2 bg-upred-50 text-upred-700 hover:bg-upred-100 border border-upred-200 px-4 py-2.5 rounded-2xl text-xs font-bold transition shadow-sm">
+              <i class="fa-solid fa-graduation-cap"></i> Candidate Hub
+            </a>
+          </div>
+
+          <!-- Right CTA -->
+          <div class="flex items-center gap-3 shrink-0 ml-4">
+            <div class="hidden sm:block">
+              <a href="candidate-portal.html?tab=pay" class="inline-flex items-center gap-2 bg-gradient-to-r from-upred-600 to-rose-600 hover:from-upred-700 hover:to-rose-700 text-white text-xs sm:text-sm font-bold px-5 py-3 rounded-2xl shadow-lg shadow-upred-600/30 transition transform hover:-translate-y-0.5 whitespace-nowrap">
+                <i class="fa-solid fa-qrcode text-amber-300"></i>
+                <span>Pay Exam Fee & Register</span>
+              </a>
+            </div>
+            <button id="globalMobileToggle" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 transition" aria-label="Toggle Navigation">
+              <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Mobile Drawer Menu -->
+      <div id="globalMobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-6 py-5 space-y-3 font-medium text-slate-700 shadow-xl max-h-[80vh] overflow-y-auto">
+        <a href="#home" class="block py-2 hover:text-upred-600 font-semibold">Home</a>
+        <a href="#jobs" class="block py-2 hover:text-upred-600">Job Openings</a>
+        <a href="#team" class="block py-2 hover:text-upred-600">About Us (Directors & Team)</a>
+        <a href="#workflow" class="block py-2 hover:text-upred-600">6-Step Workflow</a>
+        <a href="#success-stories" class="block py-2 hover:text-upred-600">Success Stories</a>
+        <a href="#contact" class="block py-2 hover:text-upred-600">Contact Patna Office</a>
+        <a href="candidate-portal.html" class="block py-2 text-upred-600 font-bold">Candidate Hub</a>
+        <div class="pt-2">
+          <a href="candidate-portal.html?tab=pay" class="block text-center py-3 bg-upred-600 text-white font-bold rounded-xl text-sm shadow">
+            Pay Exam Fee & Register
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="bg-gradient-to-b from-white via-red-50/20 to-[#F8F9FA] py-14 lg:py-20 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-12 items-center">
+      
+      <div class="lg:col-span-7 space-y-6">
+        <span class="inline-flex items-center gap-2 bg-upred-100 text-upred-700 text-xs font-bold uppercase tracking-wider px-3.5 py-1 rounded-full">
+          <i class="fa-solid fa-award"></i> India's Trusted BFSI Career Enabler &bull; Bihar Drive 2026
+        </span>
+        <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.12]">
+          Transforming Graduates into <span class="text-upred-600">Certified Bankers</span> with Guaranteed Corporate Placements.
+        </h1>
+        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
+          RivalEdge Ventures operates an end-to-end recruitment lifecycle. We screen candidates via proctored CBT assessment, train them on Finacle CBS & credit analysis, and deploy them across top scheduled commercial banks.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="candidate-portal.html?tab=pay" class="px-7 py-3.5 rounded-xl bg-upred-600 hover:bg-upred-700 text-white font-bold text-sm shadow-xl shadow-upred-600/25 transition">
+            Start Assessment & Pay Fee &rarr;
+          </a>
+          <a href="#jobs" class="px-7 py-3.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-sm transition shadow-sm flex items-center gap-2">
+            <i class="fa-solid fa-briefcase text-upred-600"></i> Browse Active Banking Jobs
+          </a>
+        </div>
+
+        <!-- Metric Counters (Dynamic Counter Integration) -->
+        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-200" id="heroMetricsContainer">
+          <div>
+            <div class="text-3xl font-black font-heading text-slate-900"><span id="metricEnrolled">4,800</span>+</div>
+            <div class="text-xs text-slate-500 font-medium mt-0.5">Candidates Enrolled</div>
+          </div>
+          <div>
+            <div class="text-3xl font-black font-heading text-slate-900">₹<span id="metricCtcMin">3.6</span> - <span id="metricCtcMax">8.5</span>L</div>
+            <div class="text-xs text-slate-500 font-medium mt-0.5">Offered CTC Range</div>
+          </div>
+          <div>
+            <div class="text-3xl font-black font-heading text-emerald-600"><span id="metricRate">97.2</span>%</div>
+            <div class="text-xs text-slate-500 font-medium mt-0.5">Placement Closure Rate</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Counseling Lead Form -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200/80">
+          <div class="border-b border-slate-100 pb-3 mb-4">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-upred-600">Admissions 2026</span>
+            <h3 class="text-xl font-black text-slate-900 font-heading">Request Free Career Counseling</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Our Patna HR advisory team calls within 2 hours.</p>
+          </div>
+
+          <form onsubmit="handleHeroCounselingSubmit(event)" id="heroCounselingForm" class="space-y-4 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Full Name *</label>
+              <input type="text" id="heroLeadName" required placeholder="e.g. Priyanshu Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 text-sm">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">WhatsApp Phone *</label>
+                <input type="tel" id="heroLeadMobile" required placeholder="10-digit number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 text-sm">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Email ID</label>
+                <input type="email" id="heroLeadEmail" placeholder="name@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 text-sm">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Qualification</label>
+                <select id="heroLeadGrad" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option>B.Com / B.A / B.Sc</option>
+                  <option>B.Tech / BCA</option>
+                  <option>MBA / PGDM</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Target Role</label>
+                <select id="heroLeadRole" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option>Branch Relationship Executive</option>
+                  <option>Retail Credit & Risk Analyst</option>
+                  <option>Cash & Operations Teller</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" id="btnHeroLeadSubmit" class="w-full py-3.5 bg-upred-600 hover:bg-upred-700 text-white font-bold rounded-xl uppercase tracking-wider text-xs shadow-lg shadow-upred-600/30 transition">
+              <i class="fa-solid fa-paper-plane mr-1"></i> Request Free Counseling Call &rarr;
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CORPORATE PLACEMENT TIE-UPS MARQUEE -->
+  <section class="py-8 bg-slate-900 border-y border-slate-800 overflow-hidden relative">
+    <div class="max-w-7xl mx-auto px-4 mb-4 text-center">
+      <span class="text-[10px] font-bold text-amber-400 uppercase tracking-widest">
+        <i class="fa-solid fa-handshake mr-1"></i> Trusted by Top Scheduled Private Sector Banks
+      </span>
+      <p class="text-xs text-slate-400">Our candidates are actively hired across top scheduled commercial banks and NBFCs</p>
+    </div>
+
+    <div class="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+      <div class="animate-marquee flex items-center gap-6">
+        <div class="flex items-center gap-6 shrink-0">
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-building-columns text-amber-400"></i> HDFC BANK</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-landmark text-amber-400"></i> ICICI BANK</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-vault text-amber-400"></i> AXIS BANK</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-piggy-bank text-amber-400"></i> KOTAK MAHINDRA</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-shield-halved text-amber-400"></i> INDUSIND BANK</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-credit-card text-amber-400"></i> IDFC FIRST</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-handshake text-amber-400"></i> BANDHAN BANK</div>
+        </div>
+        <div class="flex items-center gap-6 shrink-0" aria-hidden="true">
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-building-columns text-amber-400"></i> HDFC BANK</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-landmark text-amber-400"></i> ICICI BANK</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-vault text-amber-400"></i> AXIS BANK</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-piggy-bank text-amber-400"></i> KOTAK MAHINDRA</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-shield-halved text-amber-400"></i> INDUSIND BANK</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-credit-card text-amber-400"></i> IDFC FIRST</div>
+          <div class="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-xs"><i class="fa-solid fa-handshake text-amber-400"></i> BANDHAN BANK</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR VISION & OUR MISSION SECTION -->
+  <section id="about" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-upred-600 bg-upred-50 px-3.5 py-1 rounded-full">
+          Mission & Vision Statement
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black font-heading text-slate-900">
+          Redefining How India Hires Its Bankers
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="p-8 sm:p-10 rounded-3xl bg-[#F8F9FA] border border-slate-200 relative overflow-hidden group hover:border-upred-600 hover:shadow-xl transition-all duration-300">
+          <div class="text-7xl font-black text-slate-200 absolute top-4 right-6 group-hover:text-upred-100 transition">01.</div>
+          <span class="px-3.5 py-1 rounded-full bg-upred-100 text-upred-700 text-xs font-bold uppercase tracking-wider">Our Vision</span>
+          <h3 class="text-2xl font-black text-slate-900 mt-4 mb-3">To become India's most trusted launchpad for BFSI careers.</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            We see a country where a determined student — regardless of city, college or background — walks into a branch, an NBFC or a wealth desk with the same confidence as any metro graduate. RivalEdge Ventures was founded to close that gap, one cohort at a time, until "banker from Patna" is a statement of pride, not a caveat.
+          </p>
+        </div>
+
+        <div class="p-8 sm:p-10 rounded-3xl bg-[#F8F9FA] border border-slate-200 relative overflow-hidden group hover:border-upred-600 hover:shadow-xl transition-all duration-300">
+          <div class="text-7xl font-black text-slate-200 absolute top-4 right-6 group-hover:text-upred-100 transition">02.</div>
+          <span class="px-3.5 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">Our Mission</span>
+          <h3 class="text-2xl font-black text-slate-900 mt-4 mb-3">Turn every ambitious learner into a job-ready BFSI professional.</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            We do it through industry-written curriculum, mentorship from working bankers, live case labs, mock recruiter drives and a placement engine that treats each student's first offer letter as our personal deliverable. We don't teach subjects — we build careers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIVE SPECIFIC CAREER TRACKS -->
+  <section id="courses" class="py-20 bg-[#F8F9FA] border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-upred-600 bg-upred-50 px-3.5 py-1 rounded-full">
+          Placement Engine
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black font-heading text-slate-900">
+          Five Career Tracks. One Placement Engine.
+        </h2>
+        <p class="text-sm text-slate-600">
+          Each track is short, intense and recruiter-aligned — with a clear fee, expected salary band and duration up-front. Pick what fits your goal.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-3xl border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="p-6 sm:p-7 space-y-4">
+            <div class="flex justify-between items-center text-xs">
+              <span class="px-3 py-1 rounded-full font-bold bg-upred-50 text-upred-700">01 &bull; Fast Track</span>
+              <span class="font-bold text-slate-500"><i class="fa-regular fa-clock mr-1 text-upred-600"></i> 15 Days</span>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 font-heading">Smart Banking BRE Program</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Enter the banking sector in just 15 days. A recruiter-ready sprint for freshers targeting Business Relationship Executive roles.</p>
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-slate-500">Fee:</span> <strong class="text-slate-900">₹20,000 + 18% GST</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">Salary:</span> <strong class="text-emerald-600 font-bold">₹18k – ₹20k CTC</strong></div>
+            </div>
+          </div>
+          <div class="p-6 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">15 Days Duration</span>
+            <a href="candidate-portal.html?tab=pay" class="px-5 py-2.5 bg-upred-600 hover:bg-upred-700 text-white font-bold text-xs rounded-xl shadow transition">Enrol Now &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="p-6 sm:p-7 space-y-4">
+            <div class="flex justify-between items-center text-xs">
+              <span class="px-3 py-1 rounded-full font-bold bg-amber-50 text-amber-700">02 &bull; In-Demand</span>
+              <span class="font-bold text-slate-500"><i class="fa-regular fa-clock mr-1 text-upred-600"></i> 15 Days</span>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 font-heading">Smart Banking Micro Program</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">A deeper 15-day dive built for candidates aiming for higher starting packages. Covers retail banking end-to-end.</p>
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-slate-500">Fee:</span> <strong class="text-slate-900">₹15,000 + 18% GST</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">Salary:</span> <strong class="text-emerald-600 font-bold">₹18k – ₹25k CTC</strong></div>
+            </div>
+          </div>
+          <div class="p-6 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">15 Days Duration</span>
+            <a href="candidate-portal.html?tab=pay" class="px-5 py-2.5 bg-upred-600 hover:bg-upred-700 text-white font-bold text-xs rounded-xl shadow transition">Enrol Now &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-upred-600 hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden relative">
+          <div class="absolute top-0 right-0 bg-upred-600 text-white font-black text-[9px] uppercase px-4 py-1 rounded-bl-xl">FLAGSHIP</div>
+          <div class="p-6 sm:p-7 space-y-4">
+            <div class="flex justify-between items-center text-xs">
+              <span class="px-3 py-1 rounded-full font-bold bg-blue-50 text-blue-700">03 &bull; Career Track</span>
+              <span class="font-bold text-slate-500"><i class="fa-regular fa-clock mr-1 text-upred-600"></i> 45 Days</span>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 font-heading">Future Banking GB Program</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Our flagship 45-day General Banking track — built for learners targeting officer-grade roles in banks and NBFCs.</p>
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-slate-500">Fee:</span> <strong class="text-slate-900">₹60,000</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">Salary:</span> <strong class="text-emerald-600 font-bold">₹20k – ₹30k CTC</strong></div>
+            </div>
+          </div>
+          <div class="p-6 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">45 Days Duration</span>
+            <a href="candidate-portal.html?tab=pay" class="px-5 py-2.5 bg-upred-600 hover:bg-upred-700 text-white font-bold text-xs rounded-xl shadow transition">Enrol Now &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="p-6 sm:p-7 space-y-4">
+            <div class="flex justify-between items-center text-xs">
+              <span class="px-3 py-1 rounded-full font-bold bg-purple-50 text-purple-700">04 &bull; Advanced</span>
+              <span class="font-bold text-slate-500"><i class="fa-regular fa-clock mr-1 text-upred-600"></i> 30 Days</span>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 font-heading">Pro Banking Insurance Program</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Master the intersection of banking and insurance — the highest-cross-sell segment in Indian retail finance.</p>
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-slate-500">Fee:</span> <strong class="text-slate-900">₹30,000 + 18% GST</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">Salary:</span> <strong class="text-emerald-600 font-bold">₹20k – ₹35k CTC</strong></div>
+            </div>
+          </div>
+          <div class="p-6 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">30 Days Duration</span>
+            <a href="candidate-portal.html?tab=pay" class="px-5 py-2.5 bg-upred-600 hover:bg-upred-700 text-white font-bold text-xs rounded-xl shadow transition">Enrol Now &rarr;</a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 hover:shadow-xl transition-all duration-300 flex flex-col justify-between overflow-hidden">
+          <div class="p-6 sm:p-7 space-y-4">
+            <div class="flex justify-between items-center text-xs">
+              <span class="px-3 py-1 rounded-full font-bold bg-teal-50 text-teal-700">05 &bull; Career Track</span>
+              <span class="font-bold text-slate-500"><i class="fa-regular fa-clock mr-1 text-upred-600"></i> 21 Days</span>
+            </div>
+            <h3 class="text-xl font-black text-slate-900 font-heading">Pro Banking Operation Program</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">A performance-linked track for banking operations roles. Salary steps up on-the-job progression.</p>
+            <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 space-y-2 text-xs">
+              <div class="flex justify-between"><span class="text-slate-500">Fee:</span> <strong class="text-slate-900">₹30,000 + 18% GST</strong></div>
+              <div class="flex justify-between"><span class="text-slate-500">Salary:</span> <strong class="text-emerald-600 font-bold">₹13.5k → ₹20k CTC</strong></div>
+            </div>
+          </div>
+          <div class="p-6 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-500">21 Days Duration</span>
+            <a href="candidate-portal.html?tab=pay" class="px-5 py-2.5 bg-upred-600 hover:bg-upred-700 text-white font-bold text-xs rounded-xl shadow transition">Enrol Now &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC ACTIVE BFSI CAREER OPENINGS SECTION -->
+  <section id="jobs" class="py-20 bg-[#F8F9FA] border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-upred-600 bg-upred-50 px-3.5 py-1 rounded-full">Immediate Drives</span>
+          <h2 class="text-3xl sm:text-4xl font-black font-heading text-slate-900">Active BFSI Career Openings</h2>
+          <p class="text-slate-600 text-sm">Direct recruiter-approved tracks connected directly to your Google Sheets database.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="jobFilterButtons">
+          <button onclick="filterJobs('all')" class="job-filter active px-4 py-2 rounded-xl text-xs font-bold bg-upred-600 text-white transition">All Roles</button>
+          <button onclick="filterJobs('banking')" class="job-filter px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Commercial Banking</button>
+          <button onclick="filterJobs('credit')" class="job-filter px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Loans & Operations</button>
+          <button onclick="filterJobs('wealth')" class="job-filter px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Wealth & Insurance</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Job Cards Container -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="jobGrid">
+        <div class="text-center py-12 text-slate-400 col-span-full">
+          <i class="fa-solid fa-spinner animate-spin text-2xl text-upred-600 mb-2"></i>
+          <p class="text-xs">Fetching active career openings from Google Sheets...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6-STEP WORKFLOW BLUEPRINT -->
+  <section id="workflow" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-upred-600 bg-upred-50 px-3.5 py-1 rounded-full">
+          Placement Engine
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black font-heading text-slate-900">
+          The 6-Step Guaranteed Placement Lifecycle
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-upred-600 font-black text-xl">01</span>
+          <h4 class="font-bold text-base text-slate-900 mt-2 font-heading">Registration & Assessment Fee</h4>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Candidate registers, pays screening fee via verified UPI QR, and unlocks online CBT assessment.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-upred-600 font-black text-xl">02</span>
+          <h4 class="font-bold text-base text-slate-900 mt-2 font-heading">Proctored Online CBT Exam</h4>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Timed assessment with dynamic 1-minute-per-question countdown and real-time score logging.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-upred-600 font-black text-xl">03</span>
+          <h4 class="font-bold text-base text-slate-900 mt-2 font-heading">Finacle CBS Practical Bootcamp</h4>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Core banking practicals, NEFT/RTGS mandate, KYC norms, CASA pitching and retail underwriting.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-upred-600 font-black text-xl">04</span>
+          <h4 class="font-bold text-base text-slate-900 mt-2 font-heading">Mock Interview Drills</h4>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Ex-bank HR leaders conduct 1-on-1 interview simulations, STAR methodology, and resume formatting.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-upred-600 font-black text-xl">05</span>
+          <h4 class="font-bold text-base text-slate-900 mt-2 font-heading">Corporate Banking Drives</h4>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Guaranteed scheduled interview drives with HDFC, ICICI, Axis, AU Small Finance, and NBFCs.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200">
+          <span class="text-upred-600 font-black text-xl">06</span>
+          <h4 class="font-bold text-base text-slate-900 mt-2 font-heading">Appointment Offer Closure</h4>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Verified corporate appointment letter issuance, background verification clearance and docket closed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC SUCCESS STORIES SECTION -->
+  <section id="success-stories" class="py-20 bg-darknavy-950 text-white border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3.5 py-1.5 rounded-full border border-amber-400/20">
+          Hall of Fame
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black font-heading">Candidate Placement Success Stories</h2>
+        <p class="text-slate-400 text-sm">
+          Real candidates trained and placed into top scheduled commercial banks and corporate financial institutions.
+        </p>
+      </div>
+
+      <!-- Dynamic Success Stories Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="storiesGrid">
+        <div class="text-center py-10 text-slate-400 col-span-full">
+          <i class="fa-solid fa-spinner animate-spin text-2xl text-amber-400 mb-2"></i>
+          <p class="text-xs">Loading live success stories from Google Sheets...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICIAL LEADERSHIP SECTION -->
+  <section id="team" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-3xl mx-auto mb-16 space-y-2">
+        <span class="text-xs font-bold uppercase tracking-widest text-upred-600 bg-upred-50 px-3.5 py-1 rounded-full">
+          Executive Leadership
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black font-heading text-slate-900">
+          Meet The Directors
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 max-w-4xl mx-auto gap-8">
+        <div class="p-8 rounded-3xl bg-[#F8F9FA] border border-slate-200 text-center space-y-3 hover:border-upred-600 transition">
+          <div class="w-24 h-24 rounded-2xl mx-auto overflow-hidden bg-slate-200 border-2 border-upred-600/30">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80" alt="Rishikesh Raj" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Rishikesh Raj</h3>
+          <p class="text-xs font-bold text-upred-600 uppercase tracking-wider">Director & Co-Founder</p>
+          <p class="text-xs text-slate-600 leading-relaxed">Directs corporate alliances with scheduled commercial banks, state NBFC associations, and pan-India banking hiring mandates.</p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-[#F8F9FA] border border-slate-200 text-center space-y-3 hover:border-upred-600 transition">
+          <div class="w-24 h-24 rounded-2xl mx-auto overflow-hidden bg-slate-200 border-2 border-upred-600/30">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80" alt="Abhinav Raj" class="w-full h-full object-cover">
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">Abhinav Raj</h3>
+          <p class="text-xs font-bold text-upred-600 uppercase tracking-wider">Director & Head of Operations</p>
+          <p class="text-xs text-slate-600 leading-relaxed">Spearheads computer-based assessment infrastructure, Finacle CBS curriculum delivery, and operational compliance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-12">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-upred-600">Patna Headquarters</span>
+            <h2 class="text-3xl font-black font-heading text-slate-900 mt-1">Get in Touch With Our Placement Desk</h2>
+            <p class="text-slate-600 text-sm mt-2">
+              Have questions regarding our 6-step recruitment lifecycle, CBT assessment dates, or corporate partnerships? Connect with our Patna office.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-[#F8F9FA] border border-slate-200 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-upred-100 text-upred-600 flex items-center justify-center shrink-0 text-base">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900">Registered Office Address</h3>
+                <p class="text-slate-600 mt-1 leading-relaxed text-xs">
+                  Bypass Metro Pillar CP-83, Bhutnath Metro Station, B.H. Colony, Sampatchak, Patna, Bihar - 800026, India.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F8F9FA] border border-slate-200 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-base">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900">Electronic Mail</h3>
+                <p class="text-slate-600 mt-1 text-xs">rivaledgeventurespvtltd@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-[#F8F9FA] border border-slate-200 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 text-base">
+                <i class="fa-solid fa-file-contract"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900">Corporate Incorporation</h3>
+                <p class="text-slate-600 mt-1 text-xs">
+                  CIN: <strong>U85100BR2026PTC086384</strong> &bull; Registered with RoC Patna
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[#F8F9FA] p-7 sm:p-9 rounded-3xl border border-slate-200 shadow-xl">
+          <h3 class="text-xl font-black font-heading text-slate-900 mb-1">Request Free Candidate Career Counseling</h3>
+          <p class="text-xs text-slate-500 mb-6">Apni details submit karein, hamari counseling team aapko 2 ghante ke andar call karegi.</p>
+
+          <form id="contactInquiryForm" onsubmit="handleInquirySubmit(event)" class="space-y-4 text-xs">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Full Name *</label>
+                <input type="text" id="contactName" required placeholder="e.g. Priyanshu Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 bg-white text-slate-800 text-xs">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">WhatsApp Mobile *</label>
+                <input type="tel" id="contactMobile" required placeholder="10-digit number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 bg-white text-slate-800 text-xs">
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Email ID</label>
+                <input type="email" id="contactEmail" placeholder="candidate@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 bg-white text-slate-800 text-xs">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Target Banking Role</label>
+                <select id="contactRole" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 bg-white text-slate-800 text-xs">
+                  <option>Branch Relationship Executive</option>
+                  <option>Retail Credit & Risk Analyst</option>
+                  <option>Branch Cash & Operations Teller</option>
+                  <option>Mutual Fund & Wealth Manager</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Your Query / Educational Details</label>
+              <textarea id="contactMessage" rows="3" placeholder="Aapki qualification ya koi specific sawal..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 bg-white text-slate-800 text-xs"></textarea>
+            </div>
+
+            <button type="submit" id="btnSubmitContact" class="w-full py-3.5 bg-upred-600 hover:bg-upred-700 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-upred-600/30 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i> Submit Inquiry to Google Sheets Database
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-darknavy-950 text-slate-400 text-xs py-12 mt-auto border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div>&copy; 2026 RivalEdge Ventures Private Limited. CIN: U85100BR2026PTC086384. All Rights Reserved.</div>
+      <div class="flex items-center gap-4 text-slate-500">
+        <a href="#about" class="hover:text-white">Vision & Mission</a>
+        <a href="#courses" class="hover:text-white">5 Tracks</a>
+        <a href="candidate-portal.html" class="hover:text-white">Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JOB APPLICATION MODAL -->
+  <div id="jobModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-4 border border-slate-200">
+      <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-upred-600">Direct Application</span>
+          <h3 class="font-bold text-base text-slate-900 font-heading" id="modalJobTitle">Job Title</h3>
+          <p class="text-xs text-slate-500" id="modalJobDetails">Company &bull; Package</p>
+        </div>
+        <button onclick="closeApplyModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold p-1">&times;</button>
+      </div>
+
+      <form onsubmit="handleJobApplicationSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">Full Name *</label>
+          <input type="text" id="appJobName" required placeholder="Enter candidate name" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:border-upred-600 outline-none">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">WhatsApp Phone *</label>
+          <input type="tel" id="appJobMobile" required placeholder="10-digit number" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:border-upred-600 outline-none">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">Email Address</label>
+          <input type="email" id="appJobEmail" placeholder="candidate@gmail.com" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:border-upred-600 outline-none">
+        </div>
+        
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">Upload Resume (PDF / Word) *</label>
+          <div class="flex items-center gap-2 border border-dashed border-slate-300 rounded-xl p-2.5 bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+            <i class="fa-solid fa-file-arrow-up text-upred-600 text-lg"></i>
+            <input type="file" id="appJobResume" accept=".pdf,.doc,.docx" required class="w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-upred-50 file:text-upred-700 hover:file:bg-upred-100">
+          </div>
+          <span class="text-[10px] text-slate-400 mt-1 block">Max size: 5MB (PDF, DOCX)</span>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">Screening Status</label>
+          <select id="appJobStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:border-upred-600 outline-none bg-white">
+            <option>I will give CBT Exam online (₹499)</option>
+            <option>I have already qualified the CBT screening test</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeApplyModal()" class="w-1/2 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 transition">
+            Cancel
+          </button>
+          <button type="submit" id="btnSubmitJobApp" class="w-1/2 py-2.5 rounded-xl bg-upred-600 hover:bg-upred-700 text-white font-bold shadow-md shadow-upred-600/25 transition">
+            Submit Application
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs max-w-sm">
+      <div id="toastIcon" class="w-7 h-7 rounded-xl bg-upred-500/20 text-upred-400 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div id="toastMessage" class="flex-1 font-medium">Notification message here</div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC & WEBHOOK HANDLERS -->
+  <script>
+    const GOOGLE_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxWpK2aoFHUXsCBBSd93v9MO5kSPrXUOtwYwPzEj_6uOC7yqGl848eR9XPz04loryF_/exec";
+    
+    let allFetchedJobs = [];
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('globalMobileToggle');
+    const mobileMenu = document.getElementById('globalMobileMenu');
+    if(mobileBtn && mobileMenu) {
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('#globalMobileMenu a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+    }
+
+    // Dropdown Toggles
+    function toggleGlobalExploreDropdown(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('globalExploreDropdownMenu');
+      const arrow = document.getElementById('globalDropdownArrow');
+      const moreMenu = document.getElementById('moreDropdownMenu');
+      const moreArrow = document.getElementById('moreDropdownArrow');
+
+      if (moreMenu) moreMenu.classList.add('hidden');
+      if (moreArrow) moreArrow.classList.remove('rotate-180');
+
+      if (menu) menu.classList.toggle('hidden');
+      if (arrow) arrow.classList.toggle('rotate-180');
+    }
+
+    function toggleMoreDropdown(e) {
+      if (e) e.stopPropagation();
+      const menu = document.getElementById('moreDropdownMenu');
+      const arrow = document.getElementById('moreDropdownArrow');
+      const exploreMenu = document.getElementById('globalExploreDropdownMenu');
+      const exploreArrow = document.getElementById('globalDropdownArrow');
+
+      if (exploreMenu) exploreMenu.classList.add('hidden');
+      if (exploreArrow) exploreArrow.classList.remove('rotate-180');
+
+      if (menu) menu.classList.toggle('hidden');
+      if (arrow) arrow.classList.toggle('rotate-180');
+    }
+
+    document.addEventListener('click', () => {
+      const exploreMenu = document.getElementById('globalExploreDropdownMenu');
+      const exploreArrow = document.getElementById('globalDropdownArrow');
+      const moreMenu = document.getElementById('moreDropdownMenu');
+      const moreArrow = document.getElementById('moreDropdownArrow');
+
+      if (exploreMenu && !exploreMenu.classList.contains('hidden')) {
+        exploreMenu.classList.add('hidden');
+        if (exploreArrow) exploreArrow.classList.remove('rotate-180');
+      }
+      if (moreMenu && !moreMenu.classList.contains('hidden')) {
+        moreMenu.classList.add('hidden');
+        if (moreArrow) moreArrow.classList.remove('rotate-180');
+      }
+    });
+
+    async function sendDataToScript(payload) {
+      return fetch(GOOGLE_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    function showToast(msg, isSuccess = true) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+      msgEl.innerText = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 4000);
+    }
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = error => reject(error);
+      });
+    }
+
+    // Hero Metrics Animator
+    function animateValue(elementId, start, end, duration, isDecimal = false) {
+      const obj = document.getElementById(elementId);
+      if (!obj) return;
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const easeOut = 1 - (1 - progress) * (1 - progress);
+        const currentVal = start + (end - start) * easeOut;
+        obj.innerText = isDecimal ? currentVal.toFixed(1) : Math.floor(currentVal).toLocaleString('en-IN');
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          obj.innerText = isDecimal ? end.toFixed(1) : Math.floor(end).toLocaleString('en-IN');
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    async function fetchLiveMetrics() {
+      try {
+        const res = await fetch(`${GOOGLE_WEBHOOK_URL}?action=getMetrics&_t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.candidatesEnrolled) {
+          animateValue('metricEnrolled', 0, parseInt(data.candidatesEnrolled), 1200, false);
+          animateValue('metricCtcMin', 0, parseFloat(data.ctcMin), 1000, true);
+          animateValue('metricCtcMax', 0, parseFloat(data.ctcMax), 1000, true);
+          animateValue('metricRate', 0, parseFloat(data.placementRate), 1200, true);
+        }
+      } catch (err) {
+        console.warn("Offline fallback for metrics:", err);
+      }
+    }
+
+    // Fetch Active Openings & Success Stories from Google Sheets
+    async function fetchPortalDynamicData() {
+      try {
+        const res = await fetch(`${GOOGLE_WEBHOOK_URL}?action=getPortalData&_t=${Date.now()}`);
+        const data = await res.json();
+        
+        if (data && Array.isArray(data.jobs) && data.jobs.length > 0) {
+          allFetchedJobs = data.jobs;
+          renderJobs(allFetchedJobs);
+        } else {
+          renderDefaultJobs();
+        }
+
+        if (data && Array.isArray(data.stories) && data.stories.length > 0) {
+          renderSuccessStories(data.stories);
+        } else {
+          renderDefaultSuccessStories();
+        }
+      } catch (err) {
+        console.warn("Fallback to default dynamic lists:", err);
+        renderDefaultJobs();
+        renderDefaultSuccessStories();
+      }
+    }
+
+    function renderDefaultJobs() {
+      allFetchedJobs = [
+        { id: 1, title: "Branch Relationship Executive (BRE)", category: "banking", bank: "HDFC Bank", ctc: "₹3.6L - ₹4.5L CTC", location: "Patna & Muzaffarpur", desc: "Manage branch walk-ins, CASA accounts and cross-sell retail banking products." },
+        { id: 2, title: "Retail Credit & Risk Analyst", category: "credit", bank: "ICICI Bank", ctc: "₹4.2L - ₹6.0L CTC", location: "Patna HQ", desc: "Underwrite personal and retail business loans with meticulous risk evaluation." },
+        { id: 3, title: "Branch Operations & Cash Teller", category: "credit", bank: "Axis Bank", ctc: "₹3.2L - ₹4.0L CTC", location: "Begusarai & Gaya", desc: "Handle Finacle CBS transactions, cash management, clearing and customer service." },
+        { id: 4, title: "Mutual Fund & Wealth Manager", category: "wealth", bank: "AU Small Finance", ctc: "₹4.8L - ₹7.5L CTC", location: "Patna Metro", desc: "Advise HNI clients on mutual funds, life insurance and high-yield investment portfolios." },
+        { id: 5, title: "Micro-Banking Field Executive", category: "banking", bank: "Bandhan Bank", ctc: "₹3.0L - ₹3.8L CTC", location: "Rural Bihar Districts", desc: "Drive financial inclusion, group lending operations and community outreach." },
+        { id: 6, title: "Bancassurance Sales Manager", category: "wealth", bank: "Kotak Mahindra", ctc: "₹4.0L - ₹5.5L CTC", location: "Patna & Bhagalpur", desc: "Lead insurance cross-selling initiatives across scheduled banking branches." }
+      ];
+      renderJobs(allFetchedJobs);
+    }
+
+    function renderJobs(jobsList) {
+      const grid = document.getElementById('jobGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = jobsList.map(j => `
+        <div class="bg-white rounded-3xl p-6 border border-slate-200 hover:border-upred-600 hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="flex justify-between items-center text-xs">
+              <span class="px-3 py-1 rounded-full font-bold bg-upred-50 text-upred-700">${j.bank}</span>
+              <span class="font-bold text-emerald-600">${j.ctc}</span>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 font-heading">${j.title}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${j.desc || j.description}</p>
+            <div class="text-[11px] text-slate-400 flex items-center gap-1.5 pt-1">
+              <i class="fa-solid fa-location-dot text-upred-600"></i> ${j.location || 'Bihar Region'}
+            </div>
+          </div>
+          <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-[11px] font-bold text-slate-400">Guaranteed Line-up</span>
+            <button onclick="openApplyModal('${encodeURIComponent(j.title)}', '${encodeURIComponent(j.bank + ' • ' + (j.ctc || j.salary))}')" class="px-4 py-2 bg-upred-600 hover:bg-upred-700 text-white font-bold text-xs rounded-xl shadow transition">
+              Apply Now &rarr;
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterJobs(cat) {
+      document.querySelectorAll('.job-filter').forEach(btn => {
+        btn.classList.remove('bg-upred-600', 'text-white', 'active');
+        btn.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+      });
+      event.currentTarget.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-300');
+      event.currentTarget.classList.add('bg-upred-600', 'text-white', 'active');
+
+      if (cat === 'all') {
+        renderJobs(allFetchedJobs);
+      } else {
+        renderJobs(allFetchedJobs.filter(j => j.category === cat));
+      }
+    }
+
+    function renderDefaultSuccessStories() {
+      const stories = [
+        { name: "Priyanshu Sharma", role: "Branch Relationship Executive", bank: "HDFC Bank, Patna", pkg: "₹4.2 LPA", quote: "RivalEdge ki 15-day BRE training aur CBT mock tests ki wajah se mera HDFC Bank me direct selection ho gaya!" },
+        { name: "Puja Kumari", role: "Retail Credit Analyst", bank: "ICICI Bank, Muzaffarpur", pkg: "₹5.0 LPA", quote: "Finacle CBS ki practical training ne mujhe interview me sabse alag khada kiya. Thank you RivalEdge team!" },
+        { name: "Abhishek Anand", role: "Operations Teller", bank: "Axis Bank, Gaya", pkg: "₹3.8 LPA", quote: "Bihar se nikal kar corporate banker banne ka sapna RivalEdge Ventures ki wajah se sach hua hai." }
+      ];
+      renderSuccessStories(stories);
+    }
+
+    function renderSuccessStories(list) {
+      const grid = document.getElementById('storiesGrid');
+      if (!grid) return;
+      
+      grid.innerHTML = list.map(s => `
+        <div class="p-7 rounded-3xl bg-slate-900 border border-slate-800 space-y-4 hover:border-amber-400/50 transition">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center text-lg">
+              ${s.name.charAt(0)}
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-sm">${s.name}</h4>
+              <p class="text-xs text-amber-400">${s.role} &bull; ${s.bank}</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-300 leading-relaxed italic">"${s.quote}"</p>
+          <div class="pt-2 border-t border-slate-800 flex justify-between items-center text-xs">
+            <span class="text-slate-400">Offered Package:</span>
+            <strong class="text-emerald-400 font-bold">${s.ctc || s.pkg}</strong>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openApplyModal(title, details) {
+      document.getElementById('modalJobTitle').innerText = decodeURIComponent(title);
+      document.getElementById('modalJobDetails').innerText = decodeURIComponent(details);
+      document.getElementById('jobModal').classList.remove('hidden');
+    }
+
+    function closeApplyModal() {
+      document.getElementById('jobModal').classList.add('hidden');
+    }
+
+    async function handleJobApplicationSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('appJobName').value.trim();
+      const mobile = document.getElementById('appJobMobile').value.trim();
+      const email = document.getElementById('appJobEmail').value.trim();
+      const resume = document.getElementById('appJobResume').files[0];
+      const status = document.getElementById('appJobStatus').value;
+      const jobTitle = document.getElementById('modalJobTitle').innerText;
+      const jobDetails = document.getElementById('modalJobDetails').innerText;
+      const btn = document.getElementById('btnSubmitJobApp');
+
+      if (!name || !mobile || !resume) {
+        alert("Please fill all mandatory fields and attach your resume!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Uploading & Submitting...";
+
+      try {
+        const resumeData = await fileToBase64(resume);
+        const refNumber = "RV-JOB-" + Math.floor(10000 + Math.random() * 90000);
+
+        await sendDataToScript({
+          type: 'JOB_APPLICATION',
+          name: name,
+          mobile: mobile,
+          email: email,
+          jobTitle: jobTitle,
+          jobDetails: jobDetails,
+          resumeName: resume.name,
+          resumeData: resumeData,
+          status: status,
+          refNumber: refNumber
+        });
+
+        closeApplyModal();
+        showToast("Application submitted successfully! Ref: " + refNumber);
+        btn.disabled = false;
+        btn.innerText = "Submit Application";
+        document.getElementById('appJobName').value = '';
+        document.getElementById('appJobMobile').value = '';
+        document.getElementById('appJobEmail').value = '';
+      } catch (err) {
+        console.error(err);
+        showToast("Error submitting application. Please try again.", false);
+        btn.disabled = false;
+        btn.innerText = "Submit Application";
+      }
+    }
+
+    async function handleHeroCounselingSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('heroLeadName').value.trim();
+      const mobile = document.getElementById('heroLeadMobile').value.trim();
+      const email = document.getElementById('heroLeadEmail').value.trim();
+      const grad = document.getElementById('heroLeadGrad').value;
+      const role = document.getElementById('heroLeadRole').value;
+      const btn = document.getElementById('btnHeroLeadSubmit');
+
+      if (!name || !mobile) {
+        alert("Please enter Name and WhatsApp Mobile!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Submitting Lead...";
+
+      try {
+        await sendDataToScript({
+          type: 'COUNSELING_INQUIRY',
+          name: name,
+          mobile: mobile,
+          email: email,
+          qualification: grad,
+          targetRole: role,
+          status: 'New Hero Lead'
+        });
+
+        showToast("Counseling Request Registered! Our Patna desk will call you shortly.");
+        document.getElementById('heroCounselingForm').reset();
+        btn.disabled = false;
+        btn.innerText = "Request Free Counseling Call →";
+      } catch (err) {
+        console.error(err);
+        showToast("Error submitting request.", false);
+        btn.disabled = false;
+        btn.innerText = "Request Free Counseling Call →";
+      }
+    }
+
+    async function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const mobile = document.getElementById('contactMobile').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const role = document.getElementById('contactRole').value;
+      const msg = document.getElementById('contactMessage').value.trim();
+      const btn = document.getElementById('btnSubmitContact');
+
+      if (!name || !mobile) {
+        alert("Please provide Name and Mobile number!");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "Sending to Database...";
+
+      try {
+        await sendDataToScript({
+          type: 'CONTACT_INQUIRY',
+          name: name,
+          mobile: mobile,
+          email: email,
+          targetRole: role,
+          message: msg,
+          status: 'Contact Form Lead'
+        });
+
+        showToast("Inquiry submitted successfully! Our Patna HQ team will connect with you.");
+        document.getElementById('contactInquiryForm').reset();
+        btn.disabled = false;
+        btn.innerText = "Submit Inquiry to Google Sheets Database";
+      } catch (err) {
+        console.error(err);
+        showToast("Error submitting inquiry.", false);
+        btn.disabled = false;
+        btn.innerText = "Submit Inquiry to Google Sheets Database";
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchLiveMetrics();
+      fetchPortalDynamicData();
+    });
+  </script>
+</body>
+</html>

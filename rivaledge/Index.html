@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RivalEdge Ventures Pvt. Ltd. | BFSI Training, Examination & Placement Platform</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Custom External CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          // Hero Section Blue Glow, Badges & Dots (#1d63ed)
+          brand: {
+            50: '#eef6ff',
+            100: '#d9ebff',
+            200: '#bfdbfe',
+            300: '#93c5fd',
+            400: '#60a5fa',
+            500: '#1d63ed',
+            600: '#0f4bd8',
+            700: '#0c3cb0',
+            800: '#0b2e84',
+            900: '#071638',
+          },
+          // Assessment Button & Glowing Gold Accents (#f59e0b)
+          accent: {
+            400: '#fbbf24',
+            500: '#f59e0b',
+            600: '#d97706',
+            700: '#b45309',
+          },
+          // upGrad Red Theme (Counseling Form & CTA Buttons)
+          upred: {
+            50: '#fff1f2',
+            100: '#ffe4e6',
+            500: '#f43f5e',
+            600: '#e11d48',
+            700: '#be123c',
+            800: '#9f1239',
+          }
+        },
+        fontFamily: {
+          display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          sans: ['Inter', 'sans-serif'],
+        }
+      }
+    }
+  }
+</script>
+<style>
+  :root {
+  /* Brand Colors (Tech Blue) */
+  --color-brand-200: #bfdbfe;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #1d63ed;
+  --color-brand-600: #0f4bd8;
+
+  /* Accent Colors (Amber / Gold) */
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+
+  /* upGrad Theme Red */
+  --color-upred-50: #fff1f2;
+  --color-upred-600: #e11d48;
+  --color-upred-700: #be123c;
+}
+
+/* Font Display */
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Brand Utility Classes */
+.text-brand-200 { color: var(--color-brand-200); }
+.text-brand-400 { color: var(--color-brand-400); }
+.bg-brand-500\/10 { background-color: rgba(29, 99, 237, 0.1); }
+.border-brand-500\/30 { border-color: rgba(29, 99, 237, 0.3); }
+.bg-brand-600\/20 { background-color: rgba(15, 75, 216, 0.2); }
+
+/* Accent Button Classes */
+.bg-accent-500 { background-color: var(--color-accent-500); }
+.hover\:bg-accent-600:hover { background-color: var(--color-accent-600); }
+.shadow-accent-500\/25 {
+  box-shadow: 0 20px 25px -5px rgba(245, 158, 11, 0.25), 0 8px 10px -6px rgba(245, 158, 11, 0.25);
+}
+
+/* upGrad Red Classes (Form & Counseling Desk) */
+.bg-upred-50 { background-color: var(--color-upred-50); }
+.text-upred-600 { color: var(--color-upred-600); }
+.bg-upred-600 { background-color: var(--color-upred-600); }
+.hover\:bg-upred-700:hover { background-color: var(--color-upred-700); }
+.focus\:border-upred-600:focus { border-color: var(--color-upred-600); }
+.shadow-upred-600\/30 {
+  box-shadow: 0 10px 15px -3px rgba(225, 29, 72, 0.3), 0 4px 6px -4px rgba(225, 29, 72, 0.3);
+}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans selection:bg-brand-600 selection:text-white flex flex-col min-h-screen">
+
+  <!-- DYNAMIC MODULAR NAVBAR -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Hero Section with upGrad Theme Book Free Counseling Form -->
+  <section id="home" class="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-16 pb-24 lg:pt-24 lg:pb-32">
+    <div class="absolute inset-0 bg-[radial-gradient(#1d63ed_1px,transparent_1px)] [background-size:28px_28px] opacity-15 pointer-events-none"></div>
+    <div class="absolute -top-40 right-10 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30 text-xs font-semibold text-brand-200">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            Govt. Registered Workforce Enabler &bull; Bihar BFSI Drive 2026
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+            Transforming Graduates into <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-amber-300">Certified Bankers</span> with Guaranteed Corporate Placements.
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            RivalEdge Ventures Private Limited operates an end-to-end recruitment lifecycle. We screen candidates via proctored CBT assessment, train them on Finacle CBS & credit analysis, and deploy them across top scheduled commercial banks.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="candidate-portal.html?tab=pay" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-accent-500 hover:bg-accent-600 text-slate-950 font-bold text-sm shadow-xl shadow-accent-500/25 flex items-center justify-center gap-2 transition hover:-translate-y-0.5">
+              <span>Start Assessment & Pay Fee</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#jobs" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-white font-semibold text-sm backdrop-blur-md flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-briefcase text-brand-400"></i> Browse Active Banking Jobs
+            </a>
+          </div>
+
+          <!-- Hero Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800 text-left" id="heroMetricsContainer">
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold font-display text-white">
+                <span id="metricEnrolled">4,800</span>+
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5 font-medium">Candidates Enrolled</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold font-display text-white">
+                ₹<span id="metricCtcMin">3.6</span> - <span id="metricCtcMax">8.5</span>L
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5 font-medium">Offered CTC Range</div>
+            </div>
+            <div>
+              <div class="text-2xl sm:text-3xl font-extrabold font-display text-emerald-400">
+                <span id="metricRate">97.2</span>%
+              </div>
+              <div class="text-xs text-slate-400 mt-0.5 font-medium">Placement Closure Rate</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPGRAD STYLE HERO RIGHT: BOOK FREE COUNSELING FORM -->
+        <div class="lg:col-span-5">
+          <div class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-200/90 relative">
+            <div class="border-b border-slate-100 pb-3 mb-5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-upred-50 text-upred-600 text-[10px] font-bold uppercase tracking-wider mb-2">
+                <i class="fa-solid fa-phone-volume"></i> Instant Callback Desk
+              </span>
+              <h2 class="text-xl font-black text-slate-900 font-display">Book Free Career Counseling</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Talk to senior banking mentors & discover your suitable BFSI track.</p>
+            </div>
+
+            <form onsubmit="handleHeroCounselingSubmit(event)" id="heroCounselingForm" class="space-y-3.5 text-xs">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Full Name *</label>
+                <input type="text" id="heroLeadName" required placeholder="e.g. Rahul Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 text-slate-800 text-xs">
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">WhatsApp Mobile *</label>
+                  <input type="tel" id="heroLeadMobile" required placeholder="10-digit number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 text-slate-800 text-xs">
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Email ID</label>
+                  <input type="email" id="heroLeadEmail" placeholder="name@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 text-slate-800 text-xs">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Highest Qualification</label>
+                  <select id="heroLeadGrad" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 bg-white text-slate-800 text-xs">
+                    <option>B.Com / B.A / B.Sc</option>
+                    <option>B.Tech / BCA</option>
+                    <option>MBA / PGDM</option>
+                    <option>Intermediate / 12th</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">Target Banking Role</label>
+                  <select id="heroLeadRole" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 bg-white text-slate-800 text-xs">
+                    <option>Branch Relationship Executive</option>
+                    <option>Retail Credit & Risk Analyst</option>
+                    <option>Cash & Operations Teller</option>
+                    <option>Mutual Fund & Wealth Mgr</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Preferred Callback Time</label>
+                <select id="heroLeadSlot" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-upred-600 bg-white text-slate-800 text-xs">
+                  <option>Immediately (Within 30 Mins)</option>
+                  <option>Morning (10:00 AM – 01:00 PM)</option>
+                  <option>Afternoon (02:00 PM – 05:00 PM)</option>
+                  <option>Evening (05:00 PM – 08:00 PM)</option>
+                </select>
+              </div>
+
+              <button type="submit" id="btnHeroLeadSubmit" class="w-full py-3.5 rounded-xl bg-upred-600 hover:bg-upred-700 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-upred-600/30 flex items-center justify-center gap-2 transition duration-200">
+                <i class="fa-solid fa-phone-volume"></i> Request Free Counseling Call &rarr;
+              </button>
+
+              <div class="flex items-center justify-center gap-2 text-[11px] text-slate-400 pt-1">
+                <i class="fa-solid fa-shield-check text-emerald-600"></i>
+                <span>100% Privacy &bull; Zero spam guarantee</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<!-- --------------------------------------------- -->
+<!-- Partner & University Logos Marquee Section (Using FontAwesome & Clean Badges) -->
+<section class="py-10 bg-brand-900 border-t border-brand-800 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 text-center">
+        <p class="text-xs font-semibold tracking-wider text-accent-400 uppercase">Trusted by Top Scheduled Private Sector Banks</p>
+    </div>
+
+    <!-- Infinite Sliding Marquee Wrapper -->
+    <div class="relative w-full overflow-hidden whitespace-nowrap">
+        <!-- Gradient Fade Effects on Left & Right Edges -->
+        <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-brand-900 to-transparent z-10 pointer-events-none"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-brand-900 to-transparent z-10 pointer-events-none"></div>
+
+        <!-- Marquee Track -->
+        <div class="inline-flex space-x-12 animate-marquee items-center">
+            
+            <!-- Set 1: All 12 Private Banks -->
+            <div class="flex items-center space-x-12 opacity-85 hover:opacity-100 transition-opacity">
+                <!-- 1. HDFC Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-building-columns text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">HDFC BANK</span>
+                </div>
+
+                <!-- 2. ICICI Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-landmark text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">ICICI BANK</span>
+                </div>
+
+                <!-- 3. Axis Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-vault text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">AXIS BANK</span>
+                </div>
+
+                <!-- 4. Kotak Mahindra Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-piggy-bank text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">KOTAK MAHINDRA</span>
+                </div>
+
+                <!-- 5. IndusInd Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-shield-halved text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">INDUSIND BANK</span>
+                </div>
+
+                <!-- 6. Federal Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-scale-balanced text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">FEDERAL BANK</span>
+                </div>
+
+                <!-- 7. IDFC First Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-credit-card text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">IDFC FIRST</span>
+                </div>
+
+                <!-- 8. Yes Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-circle-check text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">YES BANK</span>
+                </div>
+
+                <!-- 9. RBL Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-coins text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">RBL BANK</span>
+                </div>
+
+                <!-- 10. Bandhan Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-handshake text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">BANDHAN BANK</span>
+                </div>
+
+                <!-- 11. South Indian Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-chart-line text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">SOUTH INDIAN BANK</span>
+                </div>
+
+                <!-- 12. City Union Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-award text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">CITY UNION BANK</span>
+                </div>
+            </div>
+
+            <!-- Set 2: Exact Duplicate for Infinite Seamless Loop -->
+            <div class="flex items-center space-x-12 opacity-85 hover:opacity-100 transition-opacity" aria-hidden="true">
+                <!-- 1. HDFC Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-building-columns text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">HDFC BANK</span>
+                </div>
+
+                <!-- 2. ICICI Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-landmark text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">ICICI BANK</span>
+                </div>
+
+                <!-- 3. Axis Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-vault text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">AXIS BANK</span>
+                </div>
+
+                <!-- 4. Kotak Mahindra Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-piggy-bank text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">KOTAK MAHINDRA</span>
+                </div>
+
+                <!-- 5. IndusInd Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-shield-halved text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">INDUSIND BANK</span>
+                </div>
+
+                <!-- 6. Federal Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-scale-balanced text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">FEDERAL BANK</span>
+                </div>
+
+                <!-- 7. IDFC First Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-credit-card text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">IDFC FIRST</span>
+                </div>
+
+                <!-- 8. Yes Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-circle-check text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">YES BANK</span>
+                </div>
+
+                <!-- 9. RBL Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-coins text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">RBL BANK</span>
+                </div>
+
+                <!-- 10. Bandhan Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-handshake text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">BANDHAN BANK</span>
+                </div>
+
+                <!-- 11. South Indian Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-chart-line text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">SOUTH INDIAN BANK</span>
+                </div>
+
+                <!-- 12. City Union Bank -->
+                <div class="flex items-center space-x-2.5 bg-brand-800/50 px-4 py-2.5 rounded-lg border border-brand-700/50">
+                    <i class="fa-solid fa-award text-accent-400 text-lg"></i>
+                    <span class="text-white font-display font-semibold text-sm tracking-wider">CITY UNION BANK</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- --------------------------------------------------------- -->
+  <!-- 6-Step Workflow Section -->
+  <section id="workflow" class="py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3.5 py-1.5 rounded-full border border-brand-100">
+          Our Operational Blueprint
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display">
+          The 6-Step Guaranteed Placement Lifecycle
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Har candidate ko ek transparent, verifiable aur structured recruitment cycle se guzara jata hai taaki unhe high-paying BFSI jobs mil sakein.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-brand-500 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-12 h-12 rounded-2xl bg-brand-600 text-white font-display font-extrabold text-lg flex items-center justify-center shadow-lg shadow-brand-600/30">01</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-100 text-brand-700">Admission</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Registration & Exam Fee</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Candidate official portal par register karta hai aur dynamic screening test fee pay karke apna authenticated UTR reference verify karwata hai.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-semibold text-brand-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i> Instant Candidate ID Generation
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-indigo-500 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-12 h-12 rounded-2xl bg-indigo-600 text-white font-display font-extrabold text-lg flex items-center justify-center shadow-lg shadow-indigo-600/30">02</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">Aptitude Test</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Proctored Online CBT Exam</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Standardized Computer-Based Test (CBT) jisme dynamic 1-minute per question timer chalta hai aur direct scores sheet par update hote hain.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-semibold text-indigo-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i> Automated Grading & Webhook Sync
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-amber-500 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-12 h-12 rounded-2xl bg-amber-600 text-white font-display font-extrabold text-lg flex items-center justify-center shadow-lg shadow-amber-600/30">03</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700">Skill Bootcamp</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Intensive BFSI Domain Training</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              14 se 21 dinon ki corporate training: Core Banking Systems (CBS), Retail Loan Underwriting, KYC/AML norms, CIBIL reading aur CASA customer acquisition.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-semibold text-amber-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i> Practical Finacle Workflows
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-purple-500 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-12 h-12 rounded-2xl bg-purple-600 text-white font-display font-extrabold text-lg flex items-center justify-center shadow-lg shadow-purple-600/30">04</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-700">Grooming</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Interview Preparation & Mock Drills</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Ex-Bank HR managers ke sath 1-on-1 mock interviews, professional corporate dress code training, communication drills aur resume ATS formatting.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-semibold text-purple-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i> Corporate HR Panel Clearance
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-emerald-500 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-display font-extrabold text-lg flex items-center justify-center shadow-lg shadow-emerald-600/30">05</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">Placement</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Direct Corporate Line-ups</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              HDFC Bank, ICICI Bank, Axis Bank, AU Small Finance, Piramal, aur FinTech leaders me candidate ke scheduled face-to-face aur virtual interviews.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-semibold text-emerald-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i> Up to 5 Guaranteed Line-ups
+          </div>
+        </div>
+
+        <div class="p-7 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-rose-500 transition duration-300 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="w-12 h-12 rounded-2xl bg-rose-600 text-white font-display font-extrabold text-lg flex items-center justify-center shadow-lg shadow-rose-600/30">06</span>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700">Closure</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">Offer Letter & Process Close</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 leading-relaxed">
+              Appointment letter release hone ke baad background verification facilitate kiya jata hai aur candidate ka recruitment docket successfully "CLOSED" mark hota hai.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-200 text-xs font-semibold text-rose-600 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i> Joining Kit & Final Closure
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 100% DYNAMIC BFSI CAREER OPENINGS -->
+  <section id="jobs" class="py-20 bg-brand-50/70" style="background-color: rgb(241, 244, 249) !important;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Immediate Drives</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display">Active BFSI Career Openings</h2>
+          <p class="text-slate-600 text-sm">Direct recruiter-approved tracks and training batches connected directly to your Google Sheets database.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="jobFilterButtons">
+          <button onclick="filterJobs('all')" class="job-filter active px-4 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white transition">All Roles</button>
+          <button onclick="filterJobs('banking')" class="job-filter px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Commercial Banking</button>
+          <button onclick="filterJobs('credit')" class="job-filter px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Loans & Operations</button>
+          <button onclick="filterJobs('wealth')" class="job-filter px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition">Wealth & Insurance</button>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="jobGrid">
+        <div class="text-center py-12 text-slate-400 col-span-full">
+          <i class="fa-solid fa-spinner animate-spin text-2xl text-brand-600 mb-2"></i>
+          <p class="text-xs">Fetching active career openings from Google Sheets...</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SUCCESS STORIES -->
+  <section id="success-stories" class="py-20 bg-slate-950 text-white border-t border-slate-800 ">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400 bg-amber-400/10 px-3.5 py-1.5 rounded-full border border-amber-400/20">
+          Hall of Fame
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold font-display">Candidate Placement Success Stories</h2>
+        <p class="text-slate-400 text-sm">
+          Real candidates trained and placed into top scheduled commercial banks and corporate financial institutions.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="storiesGrid">
+        <div class="text-center py-10 text-slate-400 col-span-full">
+          <i class="fa-solid fa-spinner animate-spin text-2xl text-amber-400 mb-2"></i>
+          <p class="text-xs">Loading live success stories from Google Sheets...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Official Leadership Section -->
+  <section id="team" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3.5 py-1.5 rounded-full border border-brand-100">
+          Executive Leadership
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-display">
+          Meet The Directors & Placement Mentors
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          RivalEdge Ventures Private Limited is driven by experienced banking leaders committed to empowering local Bihar talent into nationwide corporate careers.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-brand-500 transition-all duration-300 text-center space-y-4 group">
+          <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden p-1 bg-white border-2 border-brand-500/30 shadow-md">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80" alt="Rishikesh Raj" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Rishikesh Raj</h3>
+            <p class="text-xs font-bold text-brand-600 uppercase tracking-wider">Director & Co-Founder</p>
+            <p class="text-[11px] text-slate-500">RivalEdge Ventures Pvt. Ltd.</p>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Directs corporate alliances with scheduled commercial banks, state NBFC associations, and pan-India banking hiring mandates.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-brand-500 transition-all duration-300 text-center space-y-4 group">
+          <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden p-1 bg-white border-2 border-brand-500/30 shadow-md">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80" alt="Abhinav Raj" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Abhinav Raj</h3>
+            <p class="text-xs font-bold text-brand-600 uppercase tracking-wider">Director & Head of Operations</p>
+            <p class="text-[11px] text-slate-500">RivalEdge Ventures Pvt. Ltd.</p>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Spearheads computer-based assessment infrastructure, Finacle CBS curriculum delivery, and operational compliance.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 hover:border-brand-500 transition-all duration-300 text-center space-y-4 group">
+          <div class="w-32 h-32 mx-auto rounded-2xl overflow-hidden p-1 bg-white border-2 border-brand-500/30 shadow-md">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop&q=80" alt="Archana Patel" class="w-full h-full object-cover rounded-xl group-hover:scale-105 transition duration-300">
+          </div>
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Archana Patel</h3>
+            <p class="text-xs font-bold text-brand-600 uppercase tracking-wider">HR & Candidate Grooming Head</p>
+            <p class="text-[11px] text-slate-500">RivalEdge Ventures Pvt. Ltd.</p>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Leads candidate counseling, soft-skills development, corporate mock interview panels, and placement closure execution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-brand-50/70" style="background-color: rgb(241, 244, 249) !important;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12">
+        
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-600">Patna Headquarters</span>
+            <h2 class="text-3xl font-extrabold text-slate-900 font-display mt-1">Get in Touch With Our Placement Desk</h2>
+            <p class="text-slate-600 text-sm mt-2">
+              Have questions regarding our 6-step recruitment lifecycle, CBT assessment dates, or corporate partnerships? Connect with our Patna office.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-3.5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-600 flex items-center justify-center shrink-0 text-base">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900">Registered Office Address</h3>
+                <p class="text-slate-600 mt-1 leading-relaxed text-xs">
+                  Bypass Metro Pillar CP-83, Bhutnath Metro Station, B.H. Colony, Sampatchak, Patna, Bihar - 800026, India.
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-3.5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 text-base">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900">Electronic Mail</h3>
+                <p class="text-slate-600 mt-1 text-xs">
+                  rivaledgeventurespvtltd@gmail.com<br>
+                  admissions@rivledgeventures.in
+                </p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-white border border-slate-200 flex items-start gap-3.5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0 text-base">
+                <i class="fa-solid fa-file-contract"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-slate-900">Corporate Incorporation</h3>
+                <p class="text-slate-600 mt-1 text-xs">
+                  CIN: <strong>U85100BR2026PTC086384</strong> &bull; Registered with RoC Patna
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white p-7 sm:p-9 rounded-3xl border border-slate-200 shadow-xl">
+          <h3 class="text-xl font-bold text-slate-900 mb-1">Request Free Candidate Career Counseling</h3>
+          <p class="text-xs text-slate-500 mb-6">Apni details submit karein, hamari counseling team aapko 2 ghante ke andar call karegi.</p>
+
+          <form id="contactInquiryForm" onsubmit="handleInquirySubmit(event)" class="space-y-4 text-xs">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Full Name *</label>
+                <input type="text" id="contactName" required placeholder="e.g. Priyanshu Sharma" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-500 text-slate-800 text-xs">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">WhatsApp Mobile *</label>
+                <input type="tel" id="contactMobile" required placeholder="10-digit number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-500 text-slate-800 text-xs">
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Email ID</label>
+                <input type="email" id="contactEmail" placeholder="candidate@email.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-500 text-slate-800 text-xs">
+              </div>
+              <div>
+                <label class="block font-semibold text-slate-700 mb-1">Target Banking Role</label>
+                <select id="contactRole" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-500 text-slate-800 text-xs bg-white">
+                  <option>Branch Relationship Executive</option>
+                  <option>Retail Credit & Risk Analyst</option>
+                  <option>Branch Cash & Operations Teller</option>
+                  <option>Mutual Fund & Wealth Manager</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Your Query / Educational Details</label>
+              <textarea id="contactMessage" rows="3" placeholder="Aapki qualification ya koi specific sawal..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-brand-500 text-slate-800 text-xs"></textarea>
+            </div>
+
+            <button type="submit" id="btnSubmitContact" class="w-full py-3.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition shadow-lg shadow-brand-600/25 flex items-center justify-center gap-2">
+              <i class="fa-solid fa-paper-plane"></i> Submit Inquiry to Google Sheets Database
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULAR SEPARATE FOOTER PLACEHOLDER -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Job Application Modal (With Resume Upload) -->
+  <div id="jobModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-4 border border-slate-200">
+      <div class="flex justify-between items-start border-b border-slate-100 pb-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-600">Direct Application</span>
+          <h3 class="font-bold text-base text-slate-900" id="modalJobTitle">Job Title</h3>
+          <p class="text-xs text-slate-500" id="modalJobDetails">Company &bull; Package</p>
+        </div>
+        <button onclick="closeApplyModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold p-1">&times;</button>
+      </div>
+
+      <form onsubmit="handleJobApplicationSubmit(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">Full Name *</label>
+          <input type="text" id="appJobName" required placeholder="Enter candidate name" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:border-brand-600 outline-none">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">WhatsApp Phone *</label>
+          <input type="tel" id="appJobMobile" required placeholder="10-digit mobile number" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:border-brand-600 outline-none">
+        </div>
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">Email Address</label>
+          <input type="email" id="appJobEmail" placeholder="candidate@gmail.com" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:border-brand-600 outline-none">
+        </div>
+        
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">Upload Resume (PDF / Word) *</label>
+          <div class="flex items-center gap-2 border border-dashed border-slate-300 rounded-xl p-2.5 bg-slate-50 hover:bg-slate-100 transition cursor-pointer">
+            <i class="fa-solid fa-file-arrow-up text-brand-600 text-lg"></i>
+            <input type="file" id="appJobResume" accept=".pdf,.doc,.docx" required class="w-full text-xs text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100">
+          </div>
+          <span class="text-[10px] text-slate-400 mt-1 block">Max size: 5MB (PDF, DOCX)</span>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1 text-slate-700">Screening Status</label>
+          <select id="appJobStatus" class="w-full px-3 py-2 border border-slate-300 rounded-xl focus:border-brand-600 outline-none bg-white">
+            <option>I will give CBT Exam online (₹499)</option>
+            <option>I have already qualified the CBT screening test</option>
+          </select>
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeApplyModal()" class="w-1/2 py-2.5 rounded-xl border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 transition">
+            Cancel
+          </button>
+          <button type="submit" id="btnSubmitJobApp" class="w-1/2 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold shadow-md shadow-brand-600/25 transition">
+            Submit Application
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Message Toast Notification -->
+  <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs max-w-sm">
+      <div id="toastIcon" class="w-7 h-7 rounded-xl bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+      <div id="toastMessage" class="flex-1 font-medium">Notification message here</div>
+    </div>
+  </div>
+
+  <!-- Load Separated Modular Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/navbar.js"></script>
+  <script src="js/footer.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
